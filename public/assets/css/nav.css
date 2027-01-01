@@ -225,3 +225,31 @@ body.menu-open .nav--over-hero .burger span::after { background: var(--text); }
   .footer-map .footer-col:last-child { grid-column: 1 / -1; }
   .footer-map .footer-col a[href^="mailto"] { word-break: normal; }
 }
+
+/* =====================================================================
+   Roomier header (Kompella-style spacing)
+   Taller bar, menu grouped on the right beside the button, wider gaps,
+   current section in the accent colour instead of a grey pill.
+   ===================================================================== */
+:root { --nav-h: 92px; }
+.brand { font-size: 1.5rem; }
+.nav .wrap { gap: 2.2rem; }
+.nav-links { margin-left: auto; gap: clamp(6px, 1.2vw, 22px); }
+.nav-links .nav-top { padding: .6rem .4rem; font-size: .98rem; gap: .4rem; background: transparent; border-radius: 0; }
+.nav-links .nav-top:hover, .nav-item.open > .nav-top { color: var(--accent); }
+.nav-links .nav-top.is-current, .nav-item.is-current > .nav-top { color: var(--accent); background: transparent; }
+.nav--over-hero:not(.scrolled) .nav-links .nav-top.is-current,
+.nav--over-hero:not(.scrolled) .nav-item.is-current > .nav-top,
+.nav--over-hero:not(.scrolled) .nav-links .nav-top:hover,
+.nav--over-hero:not(.scrolled) .nav-item.open > .nav-top { color: var(--terracotta-soft); background: transparent; }
+.nav-right { gap: .7rem; }
+.nav .nav-cta { padding: .9rem 1.6rem; font-size: .95rem; }
+.nav-menu { top: calc(100% + 18px); }
+.nav-menu::before { top: -20px; height: 20px; }
+.nav.scrolled { box-shadow: 0 6px 24px -12px rgba(28,27,25,.18); }
+[data-theme="dark"] .nav.scrolled { box-shadow: 0 6px 24px -12px rgba(0,0,0,.6); }
+
+@media (max-width: 1440px) { .nav-links .nav-top { padding: .55rem .35rem; font-size: .95rem; } }
+@media (max-width: 1280px) { .nav-links { gap: 14px; } .nav .wrap { gap: 1.6rem; } }
+@media (max-width: 1180px) { .nav-links { gap: 10px; } .nav-links .nav-top { font-size: .92rem; } }
+@media (max-width: 900px) { :root { --nav-h: 76px; } .brand { font-size: 1.35rem; } }
