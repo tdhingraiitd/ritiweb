@@ -465,3 +465,42 @@ body.menu-open .nav--over-hero .burger span::after { background: var(--text); }
 @media (max-width: 720px) {
   .work-screens { grid-template-columns: 1fr; }
 }
+
+/* ---------- Visual & motion design ---------- */
+.vw-clients { margin-top: 1.6rem; font-size: .92rem; color: var(--text-soft); }
+.vw-clients span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-right: .8rem; color: var(--accent); }
+.vw-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.vw-tabs .filter { cursor: pointer; font-family: inherit; }
+.vw-tabs .filter:not(.active) { background: none; }
+.vw-count { opacity: .55; margin-left: .25rem; font-variant-numeric: tabular-nums; }
+.vw-blurb { margin: 0 0 1.6rem; }
+.vw-grid { columns: 3 280px; column-gap: clamp(16px, 2vw, 26px); margin-top: 1.6rem; }
+.vw-item { break-inside: avoid; margin: 0 0 clamp(18px, 2.4vw, 30px); }
+.vw-media { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.vw-media:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.vw-media video, .vw-media img { display: block; width: 100%; height: auto; }
+.vw-play { position: absolute; left: 12px; bottom: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 19, 17, .62); color: #fff; backdrop-filter: blur(6px); }
+.vw-item figcaption { padding: .8rem .2rem 0; display: grid; gap: .15rem; }
+.vw-item figcaption strong { font-weight: 500; font-size: .98rem; }
+.vw-item figcaption span { font-size: .82rem; color: var(--text-soft); }
+.vw-lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(14, 13, 12, .92); display: grid; place-items: center; padding: 64px 72px; }
+.vw-lightbox-inner { display: grid; justify-items: center; gap: 1rem; max-width: 100%; max-height: 100%; }
+.vw-lightbox-inner video, .vw-lightbox-inner img { max-width: min(100%, 1100px); max-height: calc(100svh - 170px); width: auto; height: auto; border-radius: 12px; background: #000; }
+.vw-lightbox-cap { text-align: center; color: #f3efe7; display: grid; gap: .2rem; }
+.vw-lightbox-cap span { font-size: .85rem; opacity: .7; }
+.vw-lb-btn { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; }
+.vw-lb-btn:hover { background: rgba(255,255,255,.18); }
+.vw-lb-close { top: 18px; right: 18px; font-size: 1.7rem; }
+.vw-lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.vw-lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 720px) {
+  .vw-grid { columns: 2 150px; }
+  .vw-lightbox { padding: 64px 12px 84px; }
+  .vw-lb-prev, .vw-lb-next { top: auto; bottom: 18px; transform: none; }
+  .vw-lb-prev { left: calc(50% - 58px); } .vw-lb-next { right: calc(50% - 58px); }
+}
+.vw-band { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 40px); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color .3s var(--ease), background .3s var(--ease); }
+.vw-band > span:first-child { display: grid; gap: .35rem; }
+.vw-band strong { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 500; }
+.vw-band .arr { font-size: 1.6rem; color: var(--accent); }
+.vw-band:hover { border-color: var(--text); background: var(--surface-2); }

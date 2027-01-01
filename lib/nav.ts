@@ -93,8 +93,9 @@ export const NAV: NavItem[] = [
         ],
       },
       {
-        heading: "Art",
+        heading: "Art & visual",
         links: [
+          { label: "Visual & motion design", href: "/visual-design" },
           { label: "Artwork portfolio", href: "/artwork" },
           { label: "Exhibitions", href: "/artwork#exhibitions" },
           { label: "Notes from the studio", href: "/insights?topic=art" },
@@ -144,7 +145,7 @@ const clean = (p: string) => p.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
 export function isCurrent(item: NavItem, pathname: string) {
   const here = clean(pathname);
   if (item.label === "Results") return here === "/results" || here.startsWith("/work/");
-  if (item.label === "Resources") return here === "/insights" || here.startsWith("/artwork");
+  if (item.label === "Resources") return here === "/insights" || here.startsWith("/artwork") || here === "/visual-design";
   if (item.label === "Shop") return here.startsWith("/shop");
   if (item.label === "Services") return here.startsWith("/services") || ["/consulting", "/product-design", "/teaching"].includes(here);
   return clean(item.href) === here;
@@ -194,6 +195,7 @@ export const FOOTER: { heading: string; links: NavLink[] }[] = [
       { label: "Stickers", href: "/shop?cat=sticker" },
       { label: "Virtual Gallery", href: "/shop/gallery" },
       { label: "Artwork Portfolio", href: "/artwork" },
+      { label: "Visual & Motion Design", href: "/visual-design" },
       { label: "Exhibitions", href: "/artwork#exhibitions" },
       { label: "Commission a Painting", href: "/contact" },
       { label: "Your Bag", href: "/shop/cart" },

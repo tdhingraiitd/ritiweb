@@ -43,6 +43,18 @@ export default function ResultsPage() {
           ))}
         </div>
       </section>
+      <section style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <a className="vw-band" href="/visual-design">
+            <span>
+              <span className="eyebrow">Also</span>
+              <strong>Visual &amp; motion design</strong>
+              <span className="muted">Reels, animated posts and social content for consumer brands.</span>
+            </span>
+            <span className="arr">→</span>
+          </a>
+        </div>
+      </section>
       <section className="end-cta">
         <div className="wrap end-cta-inner">
           <h2 className="h-lg">Want results like these?</h2>
