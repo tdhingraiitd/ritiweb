@@ -50,12 +50,12 @@ export const NAV: NavItem[] = [
       {
         heading: "By industry",
         links: [
-          { label: "SaaS & Analytics", href: "/industries#saas" },
-          { label: "Fintech", href: "/industries#fintech" },
-          { label: "Government", href: "/industries#government" },
-          { label: "Commerce", href: "/industries#commerce" },
-          { label: "Health & Wellness", href: "/industries#wellness" },
-          { label: "Enterprise", href: "/industries#enterprise" },
+          { label: "SaaS & B2B", href: "/industries#saas" },
+          { label: "E-commerce", href: "/industries#commerce" },
+          { label: "Healthcare", href: "/industries#healthcare" },
+          { label: "Travel", href: "/industries#travel" },
+          { label: "Fintech & Billing", href: "/industries#fintech" },
+          { label: "Marketplaces", href: "/industries#marketplace" },
         ],
       },
       {
@@ -69,10 +69,10 @@ export const NAV: NavItem[] = [
       {
         heading: "By product",
         links: [
-          { label: "Mobile apps", href: "/project-bloom" },
-          { label: "Dashboards & platforms", href: "/project-atlas" },
-          { label: "Public services", href: "/project-civic" },
-          { label: "Design systems", href: "/project-nova" },
+          { label: "Admin dashboards", href: "/work/saas-admin-platform" },
+          { label: "Healthcare platforms", href: "/work/visirad-healthcare-dashboard" },
+          { label: "Mobile & web apps", href: "/work/simplerenovate" },
+          { label: "Brand & website", href: "/work/microcart" },
         ],
       },
     ],
@@ -150,7 +150,7 @@ const clean = (p: string) => p.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
 /** Is this menu item the section of the current page? */
 export function isCurrent(item: NavItem, pathname: string) {
   const here = clean(pathname);
-  if (item.label === "Results") return here === "/results" || here.startsWith("/project-");
+  if (item.label === "Results") return here === "/results" || here.startsWith("/work/");
   if (item.label === "Resources") return here === "/insights" || here.startsWith("/artwork");
   if (item.label === "Shop") return here.startsWith("/shop");
   if (item.label === "Services") return ["/consulting", "/product-design", "/teaching"].includes(here);
@@ -176,12 +176,12 @@ export const FOOTER: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Industries",
     links: [
-      { label: "SaaS & Analytics", href: "/industries#saas" },
-      { label: "Fintech", href: "/industries#fintech" },
-      { label: "Government", href: "/industries#government" },
-      { label: "Commerce", href: "/industries#commerce" },
-      { label: "Health & Wellness", href: "/industries#wellness" },
-      { label: "Enterprise", href: "/industries#enterprise" },
+      { label: "SaaS & B2B", href: "/industries#saas" },
+      { label: "E-commerce", href: "/industries#commerce" },
+      { label: "Healthcare", href: "/industries#healthcare" },
+      { label: "Travel", href: "/industries#travel" },
+      { label: "Fintech & Billing", href: "/industries#fintech" },
+      { label: "Marketplaces", href: "/industries#marketplace" },
       { label: "Startups", href: "/consulting#startups" },
       { label: "Institutions", href: "/consulting#institutions" },
       { label: "All industries", href: "/industries" },

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FallbackImg from "@/components/FallbackImg";
+import WorkGrid from "@/components/WorkGrid";
 
 export const metadata: Metadata = {
   title: "Product Design — Ritika Dhingra",
@@ -57,189 +57,16 @@ export default function ProductDesignPage() {
               />{" "}
             </div>{" "}
             <div className="filters" data-filter-group="" data-filter-target=".work-card">
-              {" "}
-              <button className="filter active" data-f="all">
-                All
-              </button>{" "}
-              <button className="filter" data-f="saas">
-                SaaS
-              </button>{" "}
-              <button className="filter" data-f="mobile">
-                Mobile
-              </button>{" "}
-              <button className="filter" data-f="enterprise">
-                Enterprise
-              </button>{" "}
-              <button className="filter" data-f="government">
-                Government
-              </button>{" "}
-              <button className="filter" data-f="consumer">
-                Consumer
-              </button>{" "}
+              <button className="filter active" data-f="all">All</button>{" "}
+              <button className="filter" data-f="saas">SaaS</button>{" "}
+              <button className="filter" data-f="web">Web</button>{" "}
+              <button className="filter" data-f="mobile">Mobile</button>{" "}
+              <button className="filter" data-f="healthcare">Healthcare</button>{" "}
+              <button className="filter" data-f="travel">Travel</button>{" "}
+              <button className="filter" data-f="brand">Brand</button>
             </div>{" "}
           </div>{" "}
-          <div className="grid work-grid">
-            {" "}
-            <a
-              className="work-card wide reveal"
-              data-cat="saas enterprise"
-              data-title="Atlas Analytics Platform Redesign"
-              href="/project-atlas"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-4">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/gov22508/1280/760"
-                  />
-                </div>
-                <span className="badge">SaaS · Enterprise</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Atlas — Analytics Platform Redesign</h3>
-                <span className="yr">2025</span>
-              </div>{" "}
-              <p className="excerpt">
-                Rebuilding a complex enterprise analytics suite around a unified design system, cutting
-                time-to-insight by 40%.
-              </p>{" "}
-            </a>{" "}
-            <a
-              className="work-card reveal d1"
-              data-cat="mobile consumer"
-              data-title="Meadow Wellness App"
-              href="/project-meadow"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-1">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/system29205/1280/760"
-                  />
-                </div>
-                <span className="badge">Mobile · Consumer</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Meadow — Wellness App</h3>
-                <span className="yr">2024</span>
-              </div>{" "}
-              <p className="excerpt">A calm, habit-forming wellness companion for a Series A startup.</p>{" "}
-            </a>{" "}
-            <a
-              className="work-card reveal d2"
-              data-cat="government"
-              data-title="Civic One Public Services Portal"
-              href="/project-civic"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-2">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/gov13730/1280/760"
-                  />
-                </div>
-                <span className="badge">Government</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Civic One — Public Services Portal</h3>
-                <span className="yr">2024</span>
-              </div>{" "}
-              <p className="excerpt">
-                Accessible digital services for citizens across a state government.
-              </p>{" "}
-            </a>{" "}
-            <a
-              className="work-card reveal"
-              data-cat="saas enterprise"
-              data-title="Ledger Fintech Dashboard"
-              href="/project-ledger"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-6">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/gov1830/1280/760"
-                  />
-                </div>
-                <span className="badge">SaaS · Fintech</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Ledger — Fintech Dashboard</h3>
-                <span className="yr">2023</span>
-              </div>{" "}
-              <p className="excerpt">
-                A trustworthy, data-dense dashboard for financial operations teams.
-              </p>{" "}
-            </a>{" "}
-            <a
-              className="work-card reveal d1"
-              data-cat="mobile consumer"
-              data-title="Bloom Commerce App"
-              href="/project-bloom"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-3">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/product5356/1280/760"
-                  />
-                </div>
-                <span className="badge">Mobile · Commerce</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Bloom — Commerce App</h3>
-                <span className="yr">2023</span>
-              </div>{" "}
-              <p className="excerpt">A delightful shopping experience that lifted conversion by 28%.</p>{" "}
-            </a>{" "}
-            <a
-              className="work-card wide reveal d2"
-              data-cat="enterprise saas"
-              data-title="Nova Enterprise Design System"
-              href="/project-nova"
-            >
-              {" "}
-              <div className="thumb reveal-img">
-                <div className="canvas cv-5">
-                  <FallbackImg
-                    className="ph"
-                    src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1280&h=760&q=80"
-                    alt=""
-                    loading="lazy"
-                    fallback="https://picsum.photos/seed/system39898/1280/760"
-                  />
-                </div>
-                <span className="badge">Design System</span>
-              </div>{" "}
-              <div className="meta">
-                <h3>Nova — Enterprise Design System</h3>
-                <span className="yr">2022</span>
-              </div>{" "}
-              <p className="excerpt">
-                A scalable, accessible design system adopted across 40+ product teams.
-              </p>{" "}
-            </a>{" "}
-          </div>{" "}
+          <WorkGrid />{" "}
         </div>{" "}
       </section>{" "}
       {/* WHAT I DELIVER */}{" "}

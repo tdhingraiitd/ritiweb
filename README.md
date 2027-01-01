@@ -12,7 +12,7 @@ Every page is pre-rendered as static HTML at build time.
 | `app/layout.tsx` | Shared shell: `<head>`, header, mobile menu, footer, back-to-top, site script |
 | `components/` | Header, Footer, MobileMenu, Progress, ToTop, FallbackImg |
 | `lib/nav.ts` | The top menu (Services, Industries, Resources, Shop, Results, Compare) — header, mobile menu and dropdowns all read from it |
-| `lib/case-studies.ts` | Case-study summaries and results used on /results and /industries |
+| `lib/case-studies.ts` | Ritika's case studies (text, cover image, results, Figma link). Each becomes a page at /work/<slug> and feeds the home page, Product Design, Results, Industries and menus. Covers live in `public/assets/img/work/` |
 | `app/compare/page.tsx` | The Compare table — edit the rows at the top of the file |
 | `public/assets/css/style.css` | All styling |
 | `public/assets/js/main.js` | Interactions (theme toggle, animations, carousel, filters, WhatsApp links). The WhatsApp number is `WA_NUMBER` here — still a placeholder. |

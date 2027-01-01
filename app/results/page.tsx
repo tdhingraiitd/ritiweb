@@ -5,7 +5,7 @@ import { CASE_STUDIES, INDUSTRIES } from "@/lib/case-studies";
 export const metadata: Metadata = {
   title: "Results — Product Design Case Studies by Ritika Dhingra",
   description:
-    "Measured outcomes from Ritika Dhingra's product design work: higher conversion and retention, faster workflows, fewer errors and accessible public services across SaaS, fintech, government, commerce and wellness.",
+    "Product design case studies by Ritika Dhingra: SaaS admin and analytics, healthcare dashboards, a home-renovation marketplace, travel management, e-commerce brand and website, and GST invoicing — with the results each achieved.",
 };
 
 export default function ResultsPage() {

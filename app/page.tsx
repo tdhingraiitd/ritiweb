@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WorkShowcase from "@/components/WorkShowcase";
 import FallbackImg from "@/components/FallbackImg";
 
 export const metadata: Metadata = {
@@ -89,29 +90,23 @@ export default function HomePage() {
         {" "}
         <div className="wrap">
           {" "}
-          <div className="tb-label reveal">{"Trusted by startups, enterprises & institutions"}</div>{" "}
+          <div className="tb-label reveal">{"Products I've designed"}</div>{" "}
           <div className="tb-logos reveal d1">
             {" "}
             <span className="tb-logo">
-              <span className="tb-mk">N</span>Northwind
+              <span className="tb-mk">Mc</span>Microcart
             </span>{" "}
             <span className="tb-logo">
-              <span className="tb-mk">A</span>Atlas
+              <span className="tb-mk">V</span>Visirad
             </span>{" "}
             <span className="tb-logo">
-              <span className="tb-mk">M</span>Meadow
+              <span className="tb-mk">SR</span>SimpleRenovate
             </span>{" "}
             <span className="tb-logo">
-              <span className="tb-mk">C</span>Civic One
+              <span className="tb-mk">NB</span>NextBill
             </span>{" "}
             <span className="tb-logo">
-              <span className="tb-mk">B</span>Bloom
-            </span>{" "}
-            <span className="tb-logo">
-              <span className="tb-mk">L</span>Ledger
-            </span>{" "}
-            <span className="tb-logo">
-              <span className="tb-mk">Nv</span>Nova
+              <span className="tb-mk">T</span>Travel Platform
             </span>{" "}
           </div>{" "}
         </div>{" "}
@@ -489,7 +484,7 @@ export default function HomePage() {
                 Recent projects.
               </h2>{" "}
             </div>{" "}
-            <a className="link-arrow reveal d2" href="/product-design">
+            <a className="link-arrow reveal d2" href="/results">
               {"All case studies "}
               <svg
                 width="16"
@@ -503,198 +498,7 @@ export default function HomePage() {
               </svg>
             </a>{" "}
           </div>{" "}
-          <div className="showcase">
-            {" "}
-            <article className="show-row t-green reveal">
-              {" "}
-              <div className="show-left">
-                {" "}
-                <h3>Rebuilding analytics around clarity and speed</h3>{" "}
-                <p>
-                  A complex enterprise analytics suite rebuilt on a unified design system — cutting
-                  time-to-insight and unifying every product line.
-                </p>{" "}
-                <div className="btn-row">
-                  <a className="btn btn--dark" href="/project-atlas">
-                    View Case Study →
-                  </a>
-                </div>{" "}
-              </div>{" "}
-              <div className="show-right">
-                {" "}
-                <div className="mock-card">
-                  {" "}
-                  <div className="mtop">
-                    {" "}
-                    <div>
-                      {" "}
-                      <h4>Atlas — Analytics Platform Redesign</h4>{" "}
-                      <p className="md">
-                        A scalable web platform to manage data, products, and operational workflows.
-                      </p>{" "}
-                      <div className="meta">
-                        {"Role: "}
-                        <b>Lead Product Designer</b>
-                        <br />
-                        {"Scope: "}
-                        <b>UX · UI · Design System</b>
-                        <br />
-                        {"Platform: "}
-                        <b>Web Dashboard</b>
-                      </div>{" "}
-                    </div>{" "}
-                    <div className="mock-shot reveal-img">
-                      <div className="canvas cv-4">
-                        <FallbackImg
-                          className="ph"
-                          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=760&h=570&q=80"
-                          alt=""
-                          loading="lazy"
-                          fallback="https://picsum.photos/seed/hs1/760/570"
-                        />
-                      </div>
-                    </div>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <div className="show-stats">
-                  <div className="s">
-                    <div className="n">40%</div>
-                    <div className="t">Faster time-to-insight</div>
-                  </div>
-                  <div className="s">
-                    <div className="n">35%</div>
-                    <div className="t">Fewer support tickets</div>
-                  </div>
-                </div>{" "}
-              </div>{" "}
-            </article>{" "}
-            <article className="show-row t-peach reveal">
-              {" "}
-              <div className="show-left">
-                {" "}
-                <h3>A wellness app that feels calm, not gamified</h3>{" "}
-                <p>
-                  A habit-forming wellness companion for a Series A startup — designed around quiet rituals
-                  rather than streaks and noise.
-                </p>{" "}
-                <div className="btn-row">
-                  <a className="btn btn--dark" href="/project-meadow">
-                    View Case Study →
-                  </a>
-                </div>{" "}
-              </div>{" "}
-              <div className="show-right">
-                {" "}
-                <div className="mock-card alt">
-                  {" "}
-                  <div className="mtop">
-                    {" "}
-                    <div>
-                      {" "}
-                      <h4>Meadow — Wellness App</h4>{" "}
-                      <p className="md">
-                        A soothing, behaviour-science-led mobile experience people return to daily.
-                      </p>{" "}
-                      <div className="meta">
-                        {"Role: "}
-                        <b>Product Designer</b>
-                        <br />
-                        {"Scope: "}
-                        <b>UX · UI Design</b>
-                        <br />
-                        {"Platform: "}
-                        <b>{"iOS & Android"}</b>
-                      </div>{" "}
-                    </div>{" "}
-                    <div className="mock-shot reveal-img">
-                      <div className="canvas cv-1">
-                        <FallbackImg
-                          className="ph"
-                          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=760&h=570&q=80"
-                          alt=""
-                          loading="lazy"
-                          fallback="https://picsum.photos/seed/hs2/760/570"
-                        />
-                      </div>
-                    </div>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <div className="show-stats">
-                  <div className="s">
-                    <div className="n">46%</div>
-                    <div className="t">Day-30 retention</div>
-                  </div>
-                  <div className="s">
-                    <div className="n">4.8★</div>
-                    <div className="t">Average rating</div>
-                  </div>
-                </div>{" "}
-              </div>{" "}
-            </article>{" "}
-            <article className="show-row t-beige reveal">
-              {" "}
-              <div className="show-left">
-                {" "}
-                <h3>Accessible public services for every citizen</h3>{" "}
-                <p>
-                  A WCAG-AA portal that turned confusing, inconsistent government forms into clear, guided
-                  journeys served to millions.
-                </p>{" "}
-                <div className="btn-row">
-                  <a className="btn btn--dark" href="/project-civic">
-                    View Case Study →
-                  </a>
-                </div>{" "}
-              </div>{" "}
-              <div className="show-right">
-                {" "}
-                <div className="mock-card">
-                  {" "}
-                  <div className="mtop">
-                    {" "}
-                    <div>
-                      {" "}
-                      <h4>Civic One — Public Services Portal</h4>{" "}
-                      <p className="md">
-                        Plain-language, accessible digital services unified across departments.
-                      </p>{" "}
-                      <div className="meta">
-                        {"Role: "}
-                        <b>{"UX Lead & Consultant"}</b>
-                        <br />
-                        {"Scope: "}
-                        <b>UX · Accessibility</b>
-                        <br />
-                        {"Platform: "}
-                        <b>Web</b>
-                      </div>{" "}
-                    </div>{" "}
-                    <div className="mock-shot reveal-img">
-                      <div className="canvas cv-2">
-                        <FallbackImg
-                          className="ph"
-                          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=760&h=570&q=80"
-                          alt=""
-                          loading="lazy"
-                          fallback="https://picsum.photos/seed/hs3/760/570"
-                        />
-                      </div>
-                    </div>{" "}
-                  </div>{" "}
-                </div>{" "}
-                <div className="show-stats">
-                  <div className="s">
-                    <div className="n">89%</div>
-                    <div className="t">Task completion</div>
-                  </div>
-                  <div className="s">
-                    <div className="n">AA</div>
-                    <div className="t">WCAG conformance</div>
-                  </div>
-                </div>{" "}
-              </div>{" "}
-            </article>{" "}
-          </div>{" "}
+          <WorkShowcase />{" "}
         </div>{" "}
       </section>{" "}
       {/* PROCESS */}{" "}
@@ -784,7 +588,7 @@ export default function HomePage() {
                 <span className="avatar av-1"></span>
                 <div>
                   <div className="nm">Arjun Mehta</div>
-                  <div className="rl">Founder, Meadow (Startup)</div>
+                  <div className="rl">Startup Founder</div>
                 </div>
               </div>
             </article>{" "}
