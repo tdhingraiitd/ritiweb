@@ -5,8 +5,8 @@ import { VISUAL_WORK, activeVisualCategories, visualClients } from "@/lib/visual
 export const metadata: Metadata = {
   title: "Visual & Motion Design — Social, Video and Brand Work | Ritika Dhingra",
   description:
-    "Reels, animated posts, logo animation and social media design by Ritika Dhingra for consumer brands including POPxo, Heads Up For Tails, The Moms Co. and Skill India TV.",
-  openGraph: { images: ["/assets/visual/motion/popxo-beauty.jpg"] },
+    "Brand identities, packaging, reels and social media design by Ritika Dhingra — including brand guidelines for Love Herbz and Aureole Farm, packaging for Tacious and Cravino, and content for POPxo and The Moms Co.",
+  openGraph: { images: ["/assets/visual/branding/love-herbz-02.jpg"] },
 };
 
 export default function VisualDesignPage() {
@@ -28,8 +28,8 @@ export default function VisualDesignPage() {
             Made to <em className="serif" style={{ color: "var(--accent)" }}>stop the scroll.</em>
           </h1>
           <p className="lead reveal d2">
-            Reels, animated posts and social content for consumer brands — the same eye for motion, type and
-            colour that shapes my product work.
+            Brand identities, packaging, reels and social content for consumer brands — the same eye for type,
+            colour and motion that shapes my product work.
           </p>
           {clients.length > 0 && (
             <p className="vw-clients reveal d3">

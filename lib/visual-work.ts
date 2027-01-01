@@ -9,10 +9,10 @@
 export type VisualCategoryId = "motion" | "ai-video" | "social" | "branding" | "illustration" | "presentation";
 
 export const VISUAL_CATEGORIES: { id: VisualCategoryId; name: string; blurb: string }[] = [
+  { id: "branding", name: "Branding & Packaging", blurb: "Logos, brand guidelines and packaging — the identity and everything it has to work on." },
   { id: "motion", name: "GIF & Video", blurb: "Reels, stories and animated posts made to stop the scroll." },
-  { id: "ai-video", name: "AI Videos", blurb: "Video made with generative AI tools, directed and edited by hand." },
   { id: "social", name: "Social Media", blurb: "Feed posts and carousels for consumer brands." },
-  { id: "branding", name: "Logo & Branding", blurb: "Identities, logos and the systems around them." },
+  { id: "ai-video", name: "AI Videos", blurb: "Video made with generative AI tools, directed and edited by hand." },
   { id: "illustration", name: "Illustrations", blurb: "Drawn work for campaigns, products and editorial." },
   { id: "presentation", name: "Presentations", blurb: "Pitch and keynote decks with a clear story." },
 ];
@@ -40,6 +40,42 @@ export type VisualWork = {
 };
 
 export const VISUAL_WORK: VisualWork[] = [
+  // Branding & Packaging
+  { id: "love-herbz", cat: "branding", title: "Love Herbz brand guidelines", client: "Love Herbz", format: "Brand guidelines · 11 pages", kind: "image", src: "/assets/visual/branding/love-herbz-02.jpg", w: 1200, h: 713, slides: [
+      "/assets/visual/branding/love-herbz-01.jpg",
+      "/assets/visual/branding/love-herbz-02.jpg",
+      "/assets/visual/branding/love-herbz-03.jpg",
+      "/assets/visual/branding/love-herbz-04.jpg",
+      "/assets/visual/branding/love-herbz-05.jpg",
+      "/assets/visual/branding/love-herbz-06.jpg",
+      "/assets/visual/branding/love-herbz-07.jpg",
+      "/assets/visual/branding/love-herbz-08.jpg",
+      "/assets/visual/branding/love-herbz-09.jpg",
+      "/assets/visual/branding/love-herbz-10.jpg",
+      "/assets/visual/branding/love-herbz-11.jpg",
+    ] },
+  { id: "tacious-packaging", cat: "branding", title: "Tacious paste pouches", client: "Tacious", format: "Packaging · Laksa, Rendang, Sambal", kind: "video", src: "/assets/visual/branding/tacious-packaging.mp4", poster: "/assets/visual/branding/tacious-packaging.jpg", w: 1400, h: 482 },
+  { id: "aureole", cat: "branding", title: "Aureole Farm brand guidelines", client: "Aureole Farm", format: "Brand guidelines · 12 pages", kind: "image", src: "/assets/visual/branding/aureole-01.jpg", w: 1200, h: 828, slides: [
+      "/assets/visual/branding/aureole-01.jpg",
+      "/assets/visual/branding/aureole-02.jpg",
+      "/assets/visual/branding/aureole-03.jpg",
+      "/assets/visual/branding/aureole-04.jpg",
+      "/assets/visual/branding/aureole-05.jpg",
+      "/assets/visual/branding/aureole-06.jpg",
+      "/assets/visual/branding/aureole-07.jpg",
+      "/assets/visual/branding/aureole-08.jpg",
+      "/assets/visual/branding/aureole-09.jpg",
+      "/assets/visual/branding/aureole-10.jpg",
+      "/assets/visual/branding/aureole-11.jpg",
+      "/assets/visual/branding/aureole-12.jpg",
+    ] },
+  { id: "cravino-makhana", cat: "branding", title: "Makhana pack — Peri Peri and Pudina", client: "Cravino Fresh Crunch", format: "Packaging · pouch artwork", kind: "image", src: "/assets/visual/branding/cravino-peri-peri.jpg", w: 1400, h: 698, slides: [
+      "/assets/visual/branding/cravino-peri-peri.jpg",
+      "/assets/visual/branding/cravino-pudina.jpg",
+    ] },
+  { id: "glayvia-logo", cat: "branding", title: "Glayvia logo", client: "Glayvia", format: "Logo · two versions", kind: "image", src: "/assets/visual/branding/glayvia-logo.jpg", w: 1200, h: 593 },
+  { id: "food-angel-mascot", cat: "branding", title: "Food Angel mascot", client: "Food Angel", format: "Mascot · icon", kind: "image", src: "/assets/visual/branding/food-angel-mascot.jpg", w: 900, h: 640 },
+
   // GIF & Video
   { id: "popxo-beauty-symbols", cat: "motion", title: "What do the symbols on beauty products mean?", client: "POPxo Beauty", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/popxo-beauty.mp4", poster: "/assets/visual/motion/popxo-beauty.jpg", w: 720, h: 1280, sound: true },
   { id: "huft-summer", cat: "motion", title: "Colours and joy of summer", client: "Heads Up For Tails", format: "Animated story · 9:16", kind: "video", src: "/assets/visual/motion/huft-summer.mp4", poster: "/assets/visual/motion/huft-summer.jpg", w: 720, h: 1280 },

@@ -49,7 +49,7 @@ export default function ResultsPage() {
             <span>
               <span className="eyebrow">Also</span>
               <strong>Visual &amp; motion design</strong>
-              <span className="muted">Reels, animated posts and social content for consumer brands.</span>
+              <span className="muted">Brand identities, packaging, reels and social content for consumer brands.</span>
             </span>
             <span className="arr">→</span>
           </a>

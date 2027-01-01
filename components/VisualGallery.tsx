@@ -100,7 +100,7 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
         </div>
       )}
       {cat !== "all" && <p className="vw-blurb muted">{cats.find((c) => c.id === cat)?.blurb}</p>}
-      {brands.length > 2 && (
+      {cat !== "all" && brands.length > 2 && brands.some((b) => inCat.filter((w) => brandOf(w) === b).length > 1) && (
         <div className="vw-brands" aria-label="Filter by brand">
           <button className={brand === null ? "is-on" : ""} onClick={() => setBrand(null)}>All brands</button>
           {brands.map((b) => (
