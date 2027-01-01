@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { NAV, isCurrent } from "@/lib/nav";
 import CartLink from "@/components/shop/CartLink";
 
 export default function Header() {
-  const overHero = usePathname() === "/";
+  const path = usePathname();
+  const overHero = path === "/";
+  const [open, setOpen] = useState<string | null>(null);
   return (
     <header className={overHero ? "nav nav--over-hero" : "nav"}>
       {" "}
@@ -14,14 +18,42 @@ export default function Header() {
           <span className="dot"></span>Ritika Dhingra
         </a>{" "}
         <nav className="nav-links" aria-label="Primary">
-          <a href="/">Home</a>
-          <a href="/product-design">Product Design</a>
-          <a href="/artwork">Artwork</a>
-          <a href="/shop">Shop</a>
-          <a href="/teaching">Teaching</a>
-          <a href="/consulting">Consulting</a>
-          <a href="/insights">Insights</a>
-          <a href="/contact">Contact</a>
+          {NAV.map((item) =>
+            item.children ? (
+              <div
+                key={item.label}
+                className={`nav-item has-menu${isCurrent(item, path) ? " is-current" : ""}${open === item.label ? " open" : ""}`}
+                onMouseEnter={() => setOpen(item.label)}
+                onMouseLeave={() => setOpen(null)}
+                onFocus={() => setOpen(item.label)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOpen(null)}
+                onKeyDown={(e) => e.key === "Escape" && (setOpen(null), (e.target as HTMLElement).blur())}
+              >
+                <a className="nav-top" href={item.href} aria-haspopup="true" aria-expanded={open === item.label}>
+                  {item.label}
+                  <svg className="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                    <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                </a>
+                <div className={`nav-menu${item.children.some((c) => c.note) ? " nav-menu--notes" : ""}`}>
+                  {item.children.map((c) => (
+                    <a key={c.href} href={c.href}>
+                      <span>{c.label}</span>
+                      {c.note && <small>{c.note}</small>}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <a
+                key={item.label}
+                className={`nav-top${isCurrent(item, path) ? " is-current" : ""}`}
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>{" "}
         <div className="nav-right">
           {" "}

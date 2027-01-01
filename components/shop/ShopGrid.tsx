@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ProductCard from "./ProductCard";
 import { CATEGORY_LABELS, fromPrice, type Category, type Product } from "@/lib/products";
 
@@ -11,6 +11,20 @@ export default function ShopGrid({ products }: { products: Product[] }) {
   const [tab, setTab] = useState<Tab>("all");
   const [sort, setSort] = useState<Sort>("featured");
   const [hideSold, setHideSold] = useState(false);
+
+  // /shop?cat=original|print|sticker opens that tab (used by the Shop menu).
+  useEffect(() => {
+    const c = new URLSearchParams(location.search).get("cat");
+    if (c === "original" || c === "print" || c === "sticker") setTab(c);
+  }, []);
+
+  const choose = (t: Tab) => {
+    setTab(t);
+    const u = new URL(location.href);
+    if (t === "all") u.searchParams.delete("cat");
+    else u.searchParams.set("cat", t);
+    history.replaceState(null, "", u);
+  };
 
   const list = useMemo(() => {
     let l = products.filter((p) => tab === "all" || p.category === tab);
@@ -35,7 +49,7 @@ export default function ShopGrid({ products }: { products: Product[] }) {
               role="tab"
               aria-selected={tab === t}
               className={`filter${tab === t ? " active" : ""}`}
-              onClick={() => setTab(t)}
+              onClick={() => choose(t)}
             >
               {t === "all" ? "Everything" : CATEGORY_LABELS[t]} <span className="shop-tab-n">{count(t)}</span>
             </button>

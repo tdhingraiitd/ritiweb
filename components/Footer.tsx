@@ -52,11 +52,14 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Explore</h4>
             <a href="/product-design">Product Design</a>
+            <a href="/consulting">Consulting</a>
+            <a href="/teaching">{"Teaching & Workshops"}</a>
+            <a href="/industries">Industries</a>
+            <a href="/results">Results</a>
+            <a href="/compare">Compare</a>
+            <a href="/insights">Insights</a>
             <a href="/artwork">Artwork</a>
             <a href="/shop">Shop</a>
-            <a href="/teaching">{"Teaching & Workshops"}</a>
-            <a href="/consulting">Consulting</a>
-            <a href="/insights">Insights</a>
           </div>{" "}
           <div className="footer-col">
             <h4>Connect</h4>

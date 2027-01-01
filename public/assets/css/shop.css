@@ -8,12 +8,7 @@
 /* ---------- Header: a little more room now that "Shop" is in the menu ---------- */
 .brand, .nav-links a, .nav-cta { white-space: nowrap; }
 .nav-right { flex-shrink: 0; }
-@media (max-width: 1440px) { .nav-links a { padding: .5rem .7rem; font-size: .85rem; } }
-@media (max-width: 1340px) { .nav-cta { display: none; } }
-@media (max-width: 1100px) { .nav-links a { padding: .45rem .55rem; font-size: .82rem; } }
-@media (max-width: 1000px) { .nav-links { display: none; } .burger { display: grid; } }
-body.menu-open .mobile-menu a:nth-child(7){transition-delay:.42s}
-body.menu-open .mobile-menu a:nth-child(8){transition-delay:.47s}
+/* header layout rules live in nav.css */
 
 .shop-bag {
   position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
