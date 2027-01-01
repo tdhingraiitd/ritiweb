@@ -6,7 +6,7 @@ export const SHOP = {
   /** WhatsApp number for orders: country code + number, digits only (no +, spaces or dashes). */
   whatsappNumber: "919999999999", // TODO: replace with the real number
   /** Email shown for order questions. */
-  email: "hello@designbyritika.com",
+  email: "hello@ritikadhingra.com",
 
   shipping: {
     /** Prints & stickers within India: flat fee, free above the threshold. */

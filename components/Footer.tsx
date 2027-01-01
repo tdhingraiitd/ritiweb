@@ -1,3 +1,5 @@
+import { FOOTER } from "@/lib/nav";
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -49,27 +51,22 @@ export default function Footer() {
               </a>{" "}
             </div>{" "}
           </div>{" "}
-          <div className="footer-col">
-            <h4>Explore</h4>
-            <a href="/product-design">Product Design</a>
-            <a href="/consulting">Consulting</a>
-            <a href="/teaching">{"Teaching & Workshops"}</a>
-            <a href="/industries">Industries</a>
-            <a href="/results">Results</a>
-            <a href="/compare">Compare</a>
-            <a href="/insights">Insights</a>
-            <a href="/artwork">Artwork</a>
-            <a href="/shop">Shop</a>
-          </div>{" "}
-          <div className="footer-col">
-            <h4>Connect</h4>
-            <a href="/contact">Work With Me</a>
-            <a href="/contact">Book Consultation</a>
-            <a href="/contact">Schedule Workshop</a>
-            <a href="/artwork">Commission Artwork</a>
-            <a href="mailto:hello@ritikadhingra.com">hello@ritikadhingra.com</a>
-          </div>{" "}
+          <a className="btn btn--accent footer-cta-btn" href="/contact">
+            Work With Me <span className="arr">→</span>
+          </a>
         </div>{" "}
+        <nav className="footer-map" aria-label="Site map">
+          {FOOTER.map((col) => (
+            <div className="footer-col" key={col.heading}>
+              <h4>{col.heading}</h4>
+              {col.links.map((l) => (
+                <a key={l.label} href={l.href} className={/^All /.test(l.label) ? "footer-all" : undefined}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>{" "}
         <div className="footer-bottom">
           <span>
             {"© "}

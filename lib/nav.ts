@@ -156,3 +156,73 @@ export function isCurrent(item: NavItem, pathname: string) {
   if (item.label === "Services") return ["/consulting", "/product-design", "/teaching"].includes(here);
   return clean(item.href) === here;
 }
+
+/** Footer link columns (same pages as the menu, laid out as a sitemap). */
+export const FOOTER: { heading: string; links: NavLink[] }[] = [
+  {
+    heading: "Services",
+    links: [
+      { label: "Product Design", href: "/product-design" },
+      { label: "Product Strategy", href: "/consulting#product-strategy" },
+      { label: "UX Audit", href: "/consulting#ux-audit" },
+      { label: "UI Modernization", href: "/consulting#ui-modernization" },
+      { label: "Design Systems", href: "/consulting#design-systems" },
+      { label: "Product Workshops", href: "/consulting#product-workshops" },
+      { label: "Teaching & Mentoring", href: "/teaching" },
+      { label: "Corporate Training", href: "/teaching#corporate-design-training" },
+      { label: "All services", href: "/consulting" },
+    ],
+  },
+  {
+    heading: "Industries",
+    links: [
+      { label: "SaaS & Analytics", href: "/industries#saas" },
+      { label: "Fintech", href: "/industries#fintech" },
+      { label: "Government", href: "/industries#government" },
+      { label: "Commerce", href: "/industries#commerce" },
+      { label: "Health & Wellness", href: "/industries#wellness" },
+      { label: "Enterprise", href: "/industries#enterprise" },
+      { label: "Startups", href: "/consulting#startups" },
+      { label: "Institutions", href: "/consulting#institutions" },
+      { label: "All industries", href: "/industries" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { label: "UX & Research", href: "/insights?topic=ux" },
+      { label: "Product Design", href: "/insights?topic=product" },
+      { label: "Design Systems", href: "/insights?topic=systems" },
+      { label: "AI in Design", href: "/insights?topic=ai" },
+      { label: "Teaching Notes", href: "/insights?topic=teaching" },
+      { label: "Studio Notes", href: "/insights?topic=art" },
+      { label: "Portfolio Reviews", href: "/teaching#portfolio-reviews" },
+      { label: "All articles", href: "/insights" },
+    ],
+  },
+  {
+    heading: "Shop & Art",
+    links: [
+      { label: "Original Art", href: "/shop?cat=original" },
+      { label: "Art Prints", href: "/shop?cat=print" },
+      { label: "Stickers", href: "/shop?cat=sticker" },
+      { label: "Virtual Gallery", href: "/shop/gallery" },
+      { label: "Artwork Portfolio", href: "/artwork" },
+      { label: "Exhibitions", href: "/artwork#exhibitions" },
+      { label: "Commission a Painting", href: "/contact" },
+      { label: "Your Bag", href: "/shop/cart" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "Results", href: "/results" },
+      { label: "Compare", href: "/compare" },
+      { label: "Work With Me", href: "/contact" },
+      { label: "Book a Consultation", href: "/contact" },
+      { label: "Schedule a Workshop", href: "/contact" },
+      { label: "Contact", href: "/contact" },
+      { label: "hello@ritikadhingra.com", href: "mailto:hello@ritikadhingra.com" },
+    ],
+  },
+];
