@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { VisualCategoryId, VisualWork } from "@/lib/visual-work";
+import { brandOf, type VisualCategoryId, type VisualWork } from "@/lib/visual-work";
 
 type Cat = { id: VisualCategoryId; name: string; blurb: string };
 
@@ -30,8 +30,12 @@ function Preview({ w }: { w: VisualWork }) {
 
 export default function VisualGallery({ cats, work }: { cats: Cat[]; work: VisualWork[] }) {
   const [cat, setCat] = useState<VisualCategoryId | "all">("all");
+  const [brand, setBrand] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const shown = cat === "all" ? work : work.filter((w) => w.cat === cat);
+  const [slide, setSlide] = useState(0);
+  const inCat = cat === "all" ? work : work.filter((w) => w.cat === cat);
+  const brands = [...new Set(inCat.map(brandOf).filter(Boolean))] as string[];
+  const shown = brand ? inCat.filter((w) => brandOf(w) === brand) : inCat;
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("cat");
@@ -40,6 +44,7 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
 
   const choose = (id: VisualCategoryId | "all") => {
     setCat(id);
+    setBrand(null);
     const url = new URL(window.location.href);
     if (id === "all") url.searchParams.delete("cat");
     else url.searchParams.set("cat", id);
@@ -47,16 +52,28 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
   };
 
   const step = useCallback(
-    (d: number) => setOpen((o) => (o === null ? o : (o + d + shown.length) % shown.length)),
+    (d: number) => {
+      setSlide(0);
+      setOpen((o) => (o === null ? o : (o + d + shown.length) % shown.length));
+    },
     [shown.length]
   );
+  const item = open !== null ? shown[open] : null;
+  const slides = item?.slides ?? [];
+  const slideStep = (d: number) => setSlide((n) => (n + d + slides.length) % slides.length);
+  const show = (i: number) => {
+    setSlide(0);
+    setOpen(i);
+  };
 
   useEffect(() => {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      // Arrow keys page through a carousel's slides first, then move to the next piece
+      const n = slides.length;
+      if (e.key === "ArrowRight") n > 1 && slide < n - 1 ? setSlide(slide + 1) : step(1);
+      if (e.key === "ArrowLeft") n > 1 && slide > 0 ? setSlide(slide - 1) : step(-1);
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -64,9 +81,8 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, step]);
+  }, [open, step, slide, slides.length]);
 
-  const item = open !== null ? shown[open] : null;
   const label = (w: VisualWork) => (w.client ? `${w.client} — ${w.title}` : w.title);
 
   return (
@@ -84,16 +100,32 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
         </div>
       )}
       {cat !== "all" && <p className="vw-blurb muted">{cats.find((c) => c.id === cat)?.blurb}</p>}
+      {brands.length > 2 && (
+        <div className="vw-brands" aria-label="Filter by brand">
+          <button className={brand === null ? "is-on" : ""} onClick={() => setBrand(null)}>All brands</button>
+          {brands.map((b) => (
+            <button key={b} className={brand === b ? "is-on" : ""} onClick={() => setBrand(b)}>
+              {b}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="vw-grid">
         {shown.map((w, i) => (
           <figure key={w.id} className={`vw-item vw-${w.w > w.h * 1.2 ? "wide" : w.h > w.w * 1.2 ? "tall" : "square"}`}>
-            <button className="vw-media" onClick={() => setOpen(i)} aria-label={`Open ${label(w)}`}>
+            <button className={`vw-media${w.slides ? " is-stack" : ""}`} onClick={() => show(i)} aria-label={`Open ${label(w)}`}>
               {w.kind === "video" ? (
                 <Preview w={w} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.src} width={w.w} height={w.h} alt={label(w)} loading="lazy" />
+              )}
+              {(w.slides || w.ai) && (
+                <span className="vw-badges" aria-hidden="true">
+                  {w.slides && <span>1/{w.slides.length}</span>}
+                  {w.ai && <span>AI</span>}
+                </span>
               )}
               {w.kind === "video" && (
                 <span className="vw-play" aria-hidden="true">
@@ -115,8 +147,21 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
             {item.kind === "video" ? (
               <video key={item.id} src={item.src} poster={item.poster} controls autoPlay playsInline loop />
             ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={item.id} src={item.src} alt={label(item)} />
+              <div className="vw-lb-slide">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img key={item.id + slide} src={slides[slide] ?? item.src} alt={slides.length ? `${label(item)} — slide ${slide + 1} of ${slides.length}` : label(item)} />
+                {slides.length > 1 && (
+                  <>
+                    <button className="vw-slide-btn is-prev" onClick={() => slideStep(-1)} aria-label="Previous slide">‹</button>
+                    <button className="vw-slide-btn is-next" onClick={() => slideStep(1)} aria-label="Next slide">›</button>
+                    <span className="vw-dots">
+                      {slides.map((_, n) => (
+                        <button key={n} className={n === slide ? "is-on" : ""} onClick={() => setSlide(n)} aria-label={`Slide ${n + 1}`} />
+                      ))}
+                    </span>
+                  </>
+                )}
+              </div>
             )}
             <div className="vw-lightbox-cap">
               <strong>{item.title}</strong>

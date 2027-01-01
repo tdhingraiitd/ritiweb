@@ -33,6 +33,10 @@ export type VisualWork = {
   h: number;
   /** Video has a soundtrack worth unmuting */
   sound?: boolean;
+  /** Carousel post: every slide in order (the first is also src) */
+  slides?: string[];
+  /** Imagery made with generative AI */
+  ai?: boolean;
 };
 
 export const VISUAL_WORK: VisualWork[] = [
@@ -45,11 +49,29 @@ export const VISUAL_WORK: VisualWork[] = [
   { id: "hindi-diwas", cat: "motion", title: "Hindi Diwas", client: "Chachi", format: "Animated post · 1:1", kind: "video", src: "/assets/visual/motion/hindi-diwas.mp4", poster: "/assets/visual/motion/hindi-diwas.jpg", w: 640, h: 640, sound: true },
   { id: "skill-india-tv", cat: "motion", title: "Logo reveal", client: "Skill India TV", format: "Logo animation · 16:9", kind: "video", src: "/assets/visual/motion/skill-india.mp4", poster: "/assets/visual/motion/skill-india.jpg", w: 1280, h: 720, sound: true },
 
-  // Social Media (stills that came in the GIF & Video folder)
+  // Social Media
+  { id: "popxo-bridal-hair", cat: "social", title: "5 bridal hair trends of 2022", client: "POPxo Wedding", format: "Carousel · 5 slides · 1:1", kind: "image", src: "/assets/visual/social/popxo-bridal-hair-1.jpg", w: 900, h: 900, slides: [
+      "/assets/visual/social/popxo-bridal-hair-1.jpg",
+      "/assets/visual/social/popxo-bridal-hair-2.jpg",
+      "/assets/visual/social/popxo-bridal-hair-3.jpg",
+      "/assets/visual/social/popxo-bridal-hair-4.jpg",
+      "/assets/visual/social/popxo-bridal-hair-5.jpg",
+    ] },
+  { id: "popxo-zodiac-manicure", cat: "social", title: "Manicure for your zodiac", client: "POPxo Makeup", format: "Carousel slide · 1:1", kind: "image", src: "/assets/visual/social/popxo-makeup-zodiac-manicure.jpg", w: 900, h: 900 },
+  { id: "moms-co-pregnancy-weight", cat: "social", title: "6 ways to avoid gaining too much pregnancy weight", client: "The Moms Co.", format: "Feed post · 1:1", kind: "image", src: "/assets/visual/social/moms-co-pregnancy-weight.jpg", w: 900, h: 898 },
+  { id: "popxo-setting-powder", cat: "social", title: "Where to apply setting powder", client: "POPxo Makeup", format: "Feed post · 1:1", kind: "image", src: "/assets/visual/social/popxo-makeup-setting-powder.jpg", w: 900, h: 900 },
+  { id: "ai-mothers-day", cat: "social", title: "Happy Mother’s Day", format: "Festive post · made with AI", kind: "image", src: "/assets/visual/social/ai-mothers-day.jpg", w: 900, h: 929, ai: true },
+  { id: "story-haircuts", cat: "social", title: "6 haircuts that take years off", format: "Story · 9:16", kind: "image", src: "/assets/visual/social/story-haircuts.jpg", w: 900, h: 1600 },
   { id: "moms-co-face-cream", cat: "social", title: "Days ending with ‘Y’", client: "The Moms Co.", format: "Feed post · 1:1", kind: "image", src: "/assets/visual/social/moms-co-face-cream.jpg", w: 900, h: 892 },
+  { id: "popxo-which-is-worse", cat: "social", title: "Which is worse?", client: "POPxo Makeup", format: "Engagement post · 1:1", kind: "image", src: "/assets/visual/social/popxo-makeup-which-is-worse.jpg", w: 900, h: 900 },
+  { id: "ai-maha-shivratri", cat: "social", title: "Find peace in the lap of Shiva", format: "Festive post · made with AI", kind: "image", src: "/assets/visual/social/ai-maha-shivratri.jpg", w: 900, h: 958, ai: true },
   { id: "huft-summer-bed", cat: "social", title: "Colours and joy of summer", client: "Heads Up For Tails", format: "Feed post · 1:1", kind: "image", src: "/assets/visual/social/huft-summer-bed.jpg", w: 900, h: 900 },
-  { id: "popxo-bridal-hair", cat: "social", title: "Bridal hair trends of 2022", client: "POPxo Wedding", format: "Carousel slide · 1:1", kind: "image", src: "/assets/visual/social/popxo-bridal-hair.jpg", w: 900, h: 900 },
+  { id: "myglamm-masterclass", cat: "social", title: "Exclusive masterclass with Afreen Khan", client: "MyGlamm", format: "Event post · 1:1", kind: "image", src: "/assets/visual/social/myglamm-masterclass.jpg", w: 900, h: 900 },
+  { id: "popxo-eyeshadow-kit", cat: "social", title: "6 things every beauty lover has done", client: "POPxo Makeup", format: "Carousel slide · 1:1", kind: "image", src: "/assets/visual/social/popxo-makeup-eyeshadow-kit.jpg", w: 900, h: 900 },
+  { id: "moms-co-skin-resolutions", cat: "social", title: "5 super easy skin resolutions for 2022", client: "The Moms Co.", format: "Feed post · 1:1", kind: "image", src: "/assets/visual/social/moms-co-skin-resolutions.jpg", w: 900, h: 897 },
+  { id: "ai-independence-day", cat: "social", title: "Independence Day", format: "Festive post · made with AI", kind: "image", src: "/assets/visual/social/ai-independence-day.jpg", w: 900, h: 906, ai: true },
   { id: "popxo-first-month", cat: "social", title: "9 things every husband must do", client: "POPxo", format: "Carousel cover · 1:1", kind: "image", src: "/assets/visual/social/popxo-husband-first-month.jpg", w: 900, h: 900 },
+  { id: "popxo-game-on", cat: "social", title: "Emoji that describes your relationship", client: "POPxo", format: "Engagement post · 1:1", kind: "image", src: "/assets/visual/social/popxo-game-on.jpg", w: 900, h: 900 },
 ];
 
 /** Categories that currently have work, in menu order */
@@ -57,4 +79,5 @@ export const activeVisualCategories = () =>
   VISUAL_CATEGORIES.filter((c) => VISUAL_WORK.some((w) => w.cat === c.id));
 
 /** Brands that appear in the work, for the client strip */
-export const visualClients = () => [...new Set(VISUAL_WORK.map((w) => w.client?.replace(/ (Beauty|Wedding)$/, "")).filter(Boolean))] as string[];
+export const brandOf = (w: VisualWork) => w.client?.replace(/ (Beauty|Wedding|Makeup)$/, "");
+export const visualClients = () => [...new Set(VISUAL_WORK.map(brandOf).filter(Boolean))] as string[];
