@@ -7,6 +7,8 @@
  *  - "stack":   groups stacked in one column, each with a small heading (Resources)
  */
 
+import { SERVICES } from "./services";
+
 export type Icon =
   | "pen" | "compass" | "search" | "refresh" | "layers" | "users" | "cap" | "briefcase"
   | "bag" | "frame" | "sticker" | "print" | "wall";
@@ -24,23 +26,14 @@ export type NavItem = {
 export const NAV: NavItem[] = [
   {
     label: "Services",
-    href: "/consulting",
+    href: "/services",
     layout: "cards",
     groups: [
       {
-        links: [
-          { label: "Product Design", href: "/product-design", note: "UX/UI for apps, platforms and dashboards", icon: "pen" },
-          { label: "Product Strategy", href: "/consulting#product-strategy", note: "Vision, roadmap and what to build first", icon: "compass" },
-          { label: "UX Audit", href: "/consulting#ux-audit", note: "Find what's costing you users, and fix it", icon: "search" },
-          { label: "UI Modernization", href: "/consulting#ui-modernization", note: "Refresh a dated product without a rebuild", icon: "refresh" },
-          { label: "Design Systems", href: "/consulting#design-systems", note: "One system so every team ships consistently", icon: "layers" },
-          { label: "Product Workshops", href: "/consulting#product-workshops", note: "Align teams on problems, users and priorities", icon: "users" },
-          { label: "Teaching & Mentoring", href: "/teaching", note: "Guest lectures, mentoring and portfolio reviews", icon: "cap" },
-          { label: "Corporate Design Training", href: "/teaching#corporate-design-training", note: "Upskill product and design teams", icon: "briefcase" },
-        ],
+        links: SERVICES.map((x) => ({ label: x.name, href: `/services/${x.slug}`, note: x.menuNote, icon: x.icon })),
       },
     ],
-    footer: { label: "Book a discovery call", href: "/contact" },
+    footer: { label: "View all services", href: "/services" },
   },
   {
     label: "Industries",
@@ -153,7 +146,7 @@ export function isCurrent(item: NavItem, pathname: string) {
   if (item.label === "Results") return here === "/results" || here.startsWith("/work/");
   if (item.label === "Resources") return here === "/insights" || here.startsWith("/artwork");
   if (item.label === "Shop") return here.startsWith("/shop");
-  if (item.label === "Services") return ["/consulting", "/product-design", "/teaching"].includes(here);
+  if (item.label === "Services") return here.startsWith("/services") || ["/consulting", "/product-design", "/teaching"].includes(here);
   return clean(item.href) === here;
 }
 
@@ -162,15 +155,8 @@ export const FOOTER: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Services",
     links: [
-      { label: "Product Design", href: "/product-design" },
-      { label: "Product Strategy", href: "/consulting#product-strategy" },
-      { label: "UX Audit", href: "/consulting#ux-audit" },
-      { label: "UI Modernization", href: "/consulting#ui-modernization" },
-      { label: "Design Systems", href: "/consulting#design-systems" },
-      { label: "Product Workshops", href: "/consulting#product-workshops" },
-      { label: "Teaching & Mentoring", href: "/teaching" },
-      { label: "Corporate Training", href: "/teaching#corporate-design-training" },
-      { label: "All services", href: "/consulting" },
+      ...SERVICES.map((x) => ({ label: x.name, href: `/services/${x.slug}` })),
+      { label: "All services", href: "/services" },
     ],
   },
   {

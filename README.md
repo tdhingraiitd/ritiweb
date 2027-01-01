@@ -11,6 +11,7 @@ Every page is pre-rendered as static HTML at build time.
 | `app/<page>/page.tsx` | Every other page (e.g. `app/artwork/page.tsx` → `/artwork`), with its title and description at the top |
 | `app/layout.tsx` | Shared shell: `<head>`, header, mobile menu, footer, back-to-top, site script |
 | `components/` | Header, Footer, MobileMenu, Progress, ToTop, FallbackImg |
+| `lib/services.ts` | The 8 service pages (/services/<slug>): hero, ways to engage, process steps, fit, what's included, matched case studies, FAQ. Engagement lengths and process copy are drafts to confirm |
 | `lib/nav.ts` | The top menu (Services, Industries, Resources, Shop, Results, Compare) — header, mobile menu and dropdowns all read from it |
 | `lib/case-studies.ts` | Ritika's case studies (text, cover image, results, Figma link). Each becomes a page at /work/<slug> and feeds the home page, Product Design, Results, Industries and menus. Covers live in `public/assets/img/work/` |
 | `app/compare/page.tsx` | The Compare table — edit the rows at the top of the file |
