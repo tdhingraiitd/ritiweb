@@ -83,7 +83,6 @@ export const VISUAL_WORK: VisualWork[] = [
   { id: "food-angel-mascot", cat: "branding", title: "Food Angel mascot", client: "Food Angel", format: "Mascot · icon", kind: "image", src: "/assets/visual/branding/food-angel-mascot.jpg", w: 900, h: 640 },
 
   // GIF & Video
-  { id: "natureshell-mukteshwar", cat: "motion", title: "Route map: New Delhi to Mukteshwar", client: "NatureShell", format: "Map animation · 16:9", kind: "image", src: "/assets/visual/motion/natureshell-mukteshwar.jpg", embed: "https://drive.google.com/file/d/1WgcluBwYl2fE64Aur2R3jY1Fl5fn69qP/preview", w: 1280, h: 620 },
   { id: "popxo-beauty-symbols", cat: "motion", title: "What do the symbols on beauty products mean?", client: "POPxo Beauty", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/popxo-beauty.mp4", poster: "/assets/visual/motion/popxo-beauty.jpg", w: 720, h: 1280, sound: true },
   { id: "huft-summer", cat: "motion", title: "Colours and joy of summer", client: "Heads Up For Tails", format: "Animated story · 9:16", kind: "video", src: "/assets/visual/motion/huft-summer.mp4", poster: "/assets/visual/motion/huft-summer.jpg", w: 720, h: 1280 },
   { id: "kiara-bridal-look", cat: "motion", title: "Elements of a bridal look", client: "POPxo Beauty", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/kiara-look.mp4", poster: "/assets/visual/motion/kiara-look.jpg", w: 720, h: 1280, sound: true },
@@ -93,6 +92,7 @@ export const VISUAL_WORK: VisualWork[] = [
   { id: "skill-india-tv", cat: "motion", title: "Logo reveal", client: "Skill India TV", format: "Logo animation · 16:9", kind: "video", src: "/assets/visual/motion/skill-india.mp4", poster: "/assets/visual/motion/skill-india.jpg", w: 1280, h: 720, sound: true },
 
   // AI Videos
+  { id: "natureshell-mukteshwar", cat: "ai-video", title: "Route map: New Delhi to Mukteshwar", client: "NatureShell", format: "AI video · map animation · 16:9", kind: "image", src: "/assets/visual/motion/natureshell-mukteshwar.jpg", embed: "https://drive.google.com/file/d/1WgcluBwYl2fE64Aur2R3jY1Fl5fn69qP/preview", w: 1280, h: 620, ai: true },
   { id: "ai-medieval-battle", cat: "ai-video", title: "Medieval battle — cinematic trailer", format: "AI short film · 16:9", kind: "video", src: "/assets/visual/ai-video/medieval-battle.mp4", poster: "/assets/visual/ai-video/medieval-battle.jpg", w: 960, h: 540, sound: true, ai: true },
 
   // Social Media
