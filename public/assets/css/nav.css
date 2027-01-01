@@ -518,3 +518,40 @@ body.menu-open .nav--over-hero .burger span::after { background: var(--text); }
 .vw-dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; }
 .vw-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.5); cursor: pointer; }
 .vw-dots button.is-on { background: #fff; }
+
+/* ---------- Brand identity case studies ---------- */
+.vw-media.is-link { cursor: pointer; }
+.vw-more { display: inline-flex; gap: .35rem; margin-top: .35rem; font-size: .86rem; font-weight: 500; color: var(--accent); }
+.vw-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bs-index { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(20px, 2.4vw, 30px); }
+.bs-index .eyebrow { display: inline-flex; margin-bottom: 1rem; }
+.bs-index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.bs-index a { display: flex; gap: .8rem; padding: .45rem 0; font-size: .95rem; color: var(--text-soft); border-bottom: 1px solid var(--border); transition: color .25s var(--ease); }
+.bs-index li:last-child a { border-bottom: 0; }
+.bs-index a span { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: .8rem; padding-top: .12rem; }
+.bs-index a:hover { color: var(--text); }
+.bs-steps { padding-top: clamp(40px, 6vw, 80px); }
+.bs-steps-head { margin-bottom: clamp(28px, 4vw, 56px); }
+.bs-steps-head h2 { margin-top: .8rem; }
+.bs-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 4vw, 52px) 0; border-top: 1px solid var(--border); scroll-margin-top: calc(var(--nav-h) + 16px); }
+.bs-step.is-flip .bs-step-text { order: 2; }
+.bs-step-no { display: block; font-family: var(--display); font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: var(--accent); margin-bottom: .8rem; }
+.bs-step h3 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 500; margin: 0 0 .9rem; }
+.bs-step p { color: var(--text-soft); margin: 0 0 .8rem; max-width: 46ch; }
+.bs-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.bs-chips span { font-size: .8rem; padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 100px; }
+.bs-step-media { display: grid; gap: 14px; }
+.bs-step-media img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.bs-system { padding-top: clamp(48px, 7vw, 96px); }
+.bs-system-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(28px, 5vw, 72px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--border); }
+.bs-palette h3, .bs-type h3 { font-size: 1.1rem; font-weight: 500; margin: 1rem 0 .8rem; }
+.bs-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.bs-swatch span { display: block; aspect-ratio: 1 / 1.15; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+.bs-swatch code { display: block; font-size: .78rem; margin-top: .45rem; color: var(--text-soft); font-family: ui-monospace, monospace; }
+.bs-type strong { display: block; font-size: clamp(4rem, 9vw, 6.5rem); line-height: 1; font-weight: 600; margin-top: 1rem; }
+.bs-book { padding-top: clamp(48px, 7vw, 96px); }
+.bs-book-tile .vw-grid { columns: 1; max-width: 760px; }
+@media (max-width: 860px) {
+  .bs-step, .bs-system-grid { grid-template-columns: 1fr; }
+  .bs-step.is-flip .bs-step-text { order: 0; }
+}

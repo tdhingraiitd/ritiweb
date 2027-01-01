@@ -37,11 +37,15 @@ export type VisualWork = {
   slides?: string[];
   /** Imagery made with generative AI */
   ai?: boolean;
+  /** Opens a page instead of the lightbox */
+  href?: string;
+  /** Slug of the brand case study this piece belongs to */
+  brandStudy?: string;
 };
 
 export const VISUAL_WORK: VisualWork[] = [
   // Branding & Packaging
-  { id: "love-herbz", cat: "branding", title: "Love Herbz brand guidelines", client: "Love Herbz", format: "Brand guidelines · 11 pages", kind: "image", src: "/assets/visual/branding/love-herbz-02.jpg", w: 1200, h: 713, slides: [
+  { id: "love-herbz", cat: "branding", title: "Love Herbz brand guidelines", client: "Love Herbz", format: "Brand guidelines · 11 pages", href: "/visual-design/love-herbz", brandStudy: "love-herbz", kind: "image", src: "/assets/visual/branding/love-herbz-02.jpg", w: 1200, h: 713, slides: [
       "/assets/visual/branding/love-herbz-01.jpg",
       "/assets/visual/branding/love-herbz-02.jpg",
       "/assets/visual/branding/love-herbz-03.jpg",
@@ -55,7 +59,7 @@ export const VISUAL_WORK: VisualWork[] = [
       "/assets/visual/branding/love-herbz-11.jpg",
     ] },
   { id: "tacious-packaging", cat: "branding", title: "Tacious paste pouches", client: "Tacious", format: "Packaging · Laksa, Rendang, Sambal", kind: "video", src: "/assets/visual/branding/tacious-packaging.mp4", poster: "/assets/visual/branding/tacious-packaging.jpg", w: 1400, h: 482 },
-  { id: "aureole", cat: "branding", title: "Aureole Farm brand guidelines", client: "Aureole Farm", format: "Brand guidelines · 12 pages", kind: "image", src: "/assets/visual/branding/aureole-01.jpg", w: 1200, h: 828, slides: [
+  { id: "aureole", cat: "branding", title: "Aureole Farm brand guidelines", client: "Aureole Farm", format: "Brand guidelines · 12 pages", href: "/visual-design/aureole-farm", brandStudy: "aureole-farm", kind: "image", src: "/assets/visual/branding/aureole-01.jpg", w: 1200, h: 828, slides: [
       "/assets/visual/branding/aureole-01.jpg",
       "/assets/visual/branding/aureole-02.jpg",
       "/assets/visual/branding/aureole-03.jpg",

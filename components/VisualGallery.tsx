@@ -114,6 +114,13 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
       <div className="vw-grid">
         {shown.map((w, i) => (
           <figure key={w.id} className={`vw-item vw-${w.w > w.h * 1.2 ? "wide" : w.h > w.w * 1.2 ? "tall" : "square"}`}>
+            {w.href ? (
+              <a className="vw-media is-link" href={w.href} aria-label={`${label(w)} — see how it was built`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={w.src} width={w.w} height={w.h} alt={label(w)} loading="lazy" />
+                <span className="vw-badges" aria-hidden="true"><span>Case study</span></span>
+              </a>
+            ) : (
             <button className={`vw-media${w.slides ? " is-stack" : ""}`} onClick={() => show(i)} aria-label={`Open ${label(w)}`}>
               {w.kind === "video" ? (
                 <Preview w={w} />
@@ -133,9 +140,15 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
                 </span>
               )}
             </button>
+            )}
             <figcaption>
               <strong>{w.title}</strong>
               <span>{[w.client, w.format].filter(Boolean).join(" · ")}</span>
+              {w.href && (
+                <a className="vw-more" href={w.href}>
+                  See how the logo was built <span className="arr">→</span>
+                </a>
+              )}
             </figcaption>
           </figure>
         ))}
