@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import CartLink from "@/components/shop/CartLink";
 
 export default function Header() {
   const overHero = usePathname() === "/";
@@ -16,6 +17,7 @@ export default function Header() {
           <a href="/">Home</a>
           <a href="/product-design">Product Design</a>
           <a href="/artwork">Artwork</a>
+          <a href="/shop">Shop</a>
           <a href="/teaching">Teaching</a>
           <a href="/consulting">Consulting</a>
           <a href="/insights">Insights</a>
@@ -32,6 +34,7 @@ export default function Header() {
               <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
             </svg>
           </button>{" "}
+          <CartLink />
           <a className="btn btn--solid nav-cta" href="/contact">
             Work With Me
           </a>{" "}

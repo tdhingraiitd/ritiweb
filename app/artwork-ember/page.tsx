@@ -193,7 +193,11 @@ export default function ArtworkEmberPage() {
                   </svg>
                   Request Details
                 </a>{" "}
-                <a className="btn btn--solid" href="/contact">
+                <a className="btn btn--solid" href="/shop/ember">
+                  {"Buy in the shop "}
+                  <span className="arr">→</span>
+                </a>{" "}
+                <a className="btn btn--ghost" href="/contact">
                   {"Enquire via form "}
                   <span className="arr">→</span>
                 </a>{" "}

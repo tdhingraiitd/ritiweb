@@ -53,6 +53,7 @@ export default function Footer() {
             <h4>Explore</h4>
             <a href="/product-design">Product Design</a>
             <a href="/artwork">Artwork</a>
+            <a href="/shop">Shop</a>
             <a href="/teaching">{"Teaching & Workshops"}</a>
             <a href="/consulting">Consulting</a>
             <a href="/insights">Insights</a>

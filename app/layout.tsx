@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import MobileMenu from "@/components/MobileMenu";
 import Footer from "@/components/Footer";
 import ToTop from "@/components/ToTop";
+import { CartProvider } from "@/components/shop/CartProvider";
 
 export const metadata: Metadata = {
   icons: {
@@ -29,15 +30,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/assets/css/style.css" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/assets/css/shop.css" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Progress />
-        <Header />
-        <MobileMenu />
-        {children}
-        <Footer />
-        <ToTop />
+        <CartProvider>
+          <Progress />
+          <Header />
+          <MobileMenu />
+          {children}
+          <Footer />
+          <ToTop />
+        </CartProvider>
         {/* Site interactions: theme toggle, reveal animations, menu, carousel, WhatsApp, etc. */}
         <Script src="/assets/js/main.js" strategy="afterInteractive" />
       </body>
