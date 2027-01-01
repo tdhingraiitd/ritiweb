@@ -25,6 +25,8 @@ export type CaseStudy = {
   facts: { label: string; value: string }[];
   results: { n: string; t: string }[];
   figma?: string;
+  /** Screens taken from the project's Figma file, shown on its case study page (first one is the cover) */
+  screens?: { src: string; caption: string; w: number; h: number }[];
 };
 
 export const INDUSTRIES: { id: IndustryId; name: string; blurb: string }[] = [
@@ -49,7 +51,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A unified commerce admin platform to manage products, orders, and inventory. Designed to support everyday store operations with clarity and control.",
       "Built for merchants scaling their online businesses.",
     ],
-    image: "/assets/img/work/saas-admin-platform.jpg",
+    image: "/assets/img/work/saas-admin-platform/1-dashboard.jpg",
     industries: ["saas", "commerce"],
     cats: ["saas", "web"],
     facts: [
@@ -62,6 +64,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       { n: "4.5★", t: "User satisfaction" },
     ],
     figma: "https://www.figma.com/design/tQeRgNTAdfVX2gTL5F6Tt3/Microcart?node-id=27-1863&t=fllpt1Wblt4g2AaP-1",
+    screens: [
+      { src: "/assets/img/work/saas-admin-platform/1-dashboard.jpg", caption: "Dashboard — sales, orders and conversion for the last 30 days", w: 1137, h: 808 },
+      { src: "/assets/img/work/saas-admin-platform/2-customers.jpg", caption: "Customers — searchable, filterable customer list", w: 1137, h: 808 },
+      { src: "/assets/img/work/saas-admin-platform/3-page-builder.jpg", caption: "Built-in page builder for the storefront", w: 1137, h: 809 },
+      { src: "/assets/img/work/saas-admin-platform/4-sign-in.jpg", caption: "Sign in — email, Google or Apple ID", w: 1225, h: 808 },
+    ],
   },
   {
     slug: "visirad-healthcare-dashboard",
@@ -75,7 +83,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A centralized dashboard for managing healthcare operations and patient interactions.",
       "Supports appointments, medical records, and virtual consultations seamlessly.",
     ],
-    image: "/assets/img/work/visirad-healthcare-dashboard.jpg",
+    image: "/assets/img/work/visirad-healthcare-dashboard/1-exam.jpg",
     industries: ["healthcare", "saas"],
     cats: ["healthcare", "web"],
     facts: [
@@ -89,6 +97,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       { n: "70%", t: "User retention" },
     ],
     figma: "https://www.figma.com/design/JwB6XaMc3YEZni4rT5KSJD/Visirad?node-id=2083-18020&t=fllpt1Wblt4g2AaP-1",
+    screens: [
+      { src: "/assets/img/work/visirad-healthcare-dashboard/1-exam.jpg", caption: "Exam details — scan viewer next to the full radiology report", w: 1305, h: 807 },
+      { src: "/assets/img/work/visirad-healthcare-dashboard/2-appointment.jpg", caption: "Appointments — calendar, list and a details panel", w: 1305, h: 796 },
+      { src: "/assets/img/work/visirad-healthcare-dashboard/3-booking.jpg", caption: "Booking an appointment — modality, facility and a proposed day", w: 1275, h: 807 },
+      { src: "/assets/img/work/visirad-healthcare-dashboard/4-invoice.jpg", caption: "Billing — invoice preview without leaving the list", w: 1305, h: 796 },
+      { src: "/assets/img/work/visirad-healthcare-dashboard/5-support.jpg", caption: "Support — conversation thread with request status", w: 1188, h: 808 },
+    ],
   },
   {
     slug: "simplerenovate",
@@ -154,8 +169,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "No expensive apps, no limits, and low costs — perfect webshop software for startups and small businesses.",
       "Scope covered the brand identity and the marketing website.",
     ],
-    image: "/assets/img/work/microcart.jpg",
-    fit: "contain",
+    image: "/assets/img/work/microcart/1-products.jpg",
     industries: ["commerce"],
     cats: ["brand", "web"],
     facts: [
@@ -164,6 +178,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: [],
     figma: "https://www.figma.com/design/tQeRgNTAdfVX2gTL5F6Tt3/Microcart?node-id=27-1863&t=fllpt1Wblt4g2AaP-1",
+    screens: [
+      { src: "/assets/img/work/microcart/1-products.jpg", caption: "Products — catalogue with status, channels and stock at a glance", w: 1137, h: 808 },
+      { src: "/assets/img/work/microcart/2-variants.jpg", caption: "Variants — options, SKUs, inventory and prices per variant", w: 1119, h: 808 },
+      { src: "/assets/img/work/microcart/3-customer-group.jpg", caption: "Customer groups — products and metadata for a group", w: 819, h: 808 },
+      { src: "/assets/img/work/microcart/4-media.jpg", caption: "CMS — inserting media from the image library", w: 1137, h: 808 },
+    ],
   },
   {
     slug: "nextbill",
@@ -176,8 +196,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Simplify your invoicing process with NextBill.",
       "Generate accurate, GST-compliant invoices in seconds and manage all your billing seamlessly in one place.",
     ],
-    image: "/assets/img/work/nextbill.jpg",
-    fit: "contain",
+    image: "/assets/img/work/nextbill/1-dashboard.jpg",
     industries: ["fintech", "saas"],
     cats: ["saas", "mobile"],
     facts: [
@@ -186,6 +205,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     results: [],
     figma: "https://www.figma.com/design/Jt8YzwSA84kAGoqecMMmW9/Nextbill-..?node-id=0-1&t=ZFj7QgeXB2VF69Iu-1",
+    screens: [
+      { src: "/assets/img/work/nextbill/1-dashboard.jpg", caption: "Dashboard — invoice totals and a guided first invoice", w: 993, h: 808 },
+      { src: "/assets/img/work/nextbill/2-invoices.jpg", caption: "Invoices — all, generated, e-invoices and drafts", w: 1294, h: 808 },
+      { src: "/assets/img/work/nextbill/3-create-invoice.jpg", caption: "Creating an invoice — products, discounts and GST worked out", w: 623, h: 808 },
+      { src: "/assets/img/work/nextbill/4-company-setup.jpg", caption: "Company setup — GST details fetched from the number", w: 1077, h: 808 },
+      { src: "/assets/img/work/nextbill/5-sign-up.jpg", caption: "Sign-up with a mobile number and OTP", w: 1294, h: 808 },
+    ],
   },
 ];
 

@@ -25,6 +25,8 @@ export default async function WorkPage({ params }: Params) {
   if (!c) notFound();
   const i = CASE_STUDIES.indexOf(c);
   const next = CASE_STUDIES[(i + 1) % CASE_STUDIES.length];
+  const cover = c.screens?.[0];
+  const gallery = c.screens?.slice(1) ?? [];
   const more = CASE_STUDIES.filter((x) => x.slug !== c.slug && x.slug !== next.slug).slice(0, 2);
   const schema = {
     "@context": "https://schema.org",
@@ -60,10 +62,18 @@ export default async function WorkPage({ params }: Params) {
 
       <section className="work-cover-wrap">
         <div className="wrap">
-          <div className={`work-cover${c.fit === "contain" ? " is-contain" : ""}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.image} alt={`${c.name} — project cover`} />
-          </div>
+          {cover ? (
+            <figure className="work-cover work-cover--screen">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cover.src} width={cover.w} height={cover.h} alt={`${c.name} — ${cover.caption}`} />
+              <figcaption>{cover.caption}</figcaption>
+            </figure>
+          ) : (
+            <div className={`work-cover${c.fit === "contain" ? " is-contain" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.image} alt={`${c.name} — project cover`} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -97,6 +107,29 @@ export default async function WorkPage({ params }: Params) {
           )}
         </div>
       </section>
+
+      {gallery.length > 0 && (
+        <section className="work-screens-wrap">
+          <div className="wrap">
+            <div className="work-screens-head">
+              <span className="eyebrow">Inside the product</span>
+              <h2 className="h-lg">Screens from the design</h2>
+              <p className="muted">Taken from the project&rsquo;s Figma file.</p>
+            </div>
+            <div className={`work-screens${gallery.length % 2 ? " is-odd" : ""}`}>
+              {gallery.map((g) => (
+                <figure key={g.src} className={`work-screen reveal${g.h > g.w ? " is-tall" : ""}`}>
+                  <div className="work-screen-img">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={g.src} width={g.w} height={g.h} alt={`${c.name} — ${g.caption}`} loading="lazy" />
+                  </div>
+                  <figcaption>{g.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="work-next">
         <div className="wrap">
