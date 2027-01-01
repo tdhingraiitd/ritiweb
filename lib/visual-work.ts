@@ -12,9 +12,9 @@ export const VISUAL_CATEGORIES: { id: VisualCategoryId; name: string; blurb: str
   { id: "branding", name: "Branding & Packaging", blurb: "Logos, brand guidelines and packaging — the identity and everything it has to work on." },
   { id: "motion", name: "GIF & Video", blurb: "Reels, stories and animated posts made to stop the scroll." },
   { id: "ai-video", name: "AI Videos", blurb: "Short films made with generative AI tools." },
+  { id: "illustration", name: "Illustrations", blurb: "Characters, stickers, comics and patterns." },
   { id: "social", name: "Social Media", blurb: "Feed posts and carousels for consumer brands." },
-  { id: "illustration", name: "Illustrations", blurb: "Drawn work for campaigns, products and editorial." },
-  { id: "presentation", name: "Presentations", blurb: "Pitch and keynote decks with a clear story." },
+  { id: "presentation", name: "Presentations", blurb: "Presentations and pitch decks brought to life." },
 ];
 
 export type VisualWork = {
@@ -94,6 +94,36 @@ export const VISUAL_WORK: VisualWork[] = [
   // AI Videos
   { id: "natureshell-mukteshwar", cat: "ai-video", title: "Route map: New Delhi to Mukteshwar", client: "NatureShell", format: "AI video · map animation · 16:9", kind: "image", src: "/assets/visual/motion/natureshell-mukteshwar.jpg", embed: "https://drive.google.com/file/d/1WgcluBwYl2fE64Aur2R3jY1Fl5fn69qP/preview", w: 1280, h: 620, ai: true },
   { id: "ai-medieval-battle", cat: "ai-video", title: "Medieval battle — cinematic trailer", format: "AI short film · 16:9", kind: "video", src: "/assets/visual/ai-video/medieval-battle.mp4", poster: "/assets/visual/ai-video/medieval-battle.jpg", w: 960, h: 540, sound: true, ai: true },
+
+  // Illustrations
+  { id: "sticker-collection", cat: "illustration", title: "Sticker collection", format: "Personal project · 9 boards", kind: "image", src: "/assets/visual/illustration/stickers-01.jpg", w: 1000, h: 871, slides: [
+      "/assets/visual/illustration/stickers-01.jpg",
+      "/assets/visual/illustration/stickers-02.jpg",
+      "/assets/visual/illustration/stickers-03.jpg",
+      "/assets/visual/illustration/stickers-04.jpg",
+      "/assets/visual/illustration/stickers-05.jpg",
+      "/assets/visual/illustration/stickers-06.jpg",
+      "/assets/visual/illustration/stickers-07.jpg",
+      "/assets/visual/illustration/stickers-08.jpg",
+      "/assets/visual/illustration/stickers-09.jpg",
+    ] },
+  { id: "chef-kitchen", cat: "illustration", title: "Chef in the kitchen", format: "Vector illustration · scene", kind: "image", src: "/assets/visual/illustration/chef-kitchen.jpg", w: 1400, h: 804 },
+  { id: "pun-series", cat: "illustration", title: "Food and pun characters", format: "Illustration series · 4 pieces", kind: "image", src: "/assets/visual/illustration/pun-bun-on-the-run.jpg", w: 900, h: 900, slides: [
+      "/assets/visual/illustration/pun-bun-on-the-run.jpg",
+      "/assets/visual/illustration/pun-cake-it-easy.jpg",
+      "/assets/visual/illustration/pun-blow-your-mind.jpg",
+      "/assets/visual/illustration/pun-thank-you-for-helping-me-grow.jpg",
+    ] },
+  { id: "reflection", cat: "illustration", title: "When will my reflection show who I am inside?", format: "Line illustration", kind: "image", src: "/assets/visual/illustration/reflection.jpg", w: 900, h: 1010 },
+  { id: "nothing-everything", cat: "illustration", title: "Nothing (everything)", format: "Two-panel comic", kind: "image", src: "/assets/visual/illustration/nothing-everything.jpg", w: 900, h: 900 },
+  { id: "food-pattern", cat: "illustration", title: "Food doodle pattern and sleeve", format: "Pattern · packaging mock-up", kind: "image", src: "/assets/visual/illustration/food-pattern-packaging.jpg", w: 1200, h: 900 },
+  { id: "avatar", cat: "illustration", title: "Character avatar", format: "Character · 2 expressions", kind: "image", src: "/assets/visual/illustration/avatar-1.jpg", w: 714, h: 714, slides: [
+      "/assets/visual/illustration/avatar-1.jpg",
+      "/assets/visual/illustration/avatar-2.jpg",
+    ] },
+
+  // Presentations
+  { id: "continusys", cat: "presentation", title: "Continusys presentation", client: "Continusys", format: "Presentation video · 16:9", kind: "image", src: "/assets/visual/presentation/continusys.jpg", embed: "https://drive.google.com/file/d/16NwASZ8tkHvKQOFh-Vq59xw4cDr3HTYh/preview", w: 1280, h: 720 },
 
   // Social Media
   { id: "popxo-bridal-hair", cat: "social", title: "5 bridal hair trends of 2022", client: "POPxo Wedding", format: "Carousel · 5 slides · 1:1", kind: "image", src: "/assets/visual/social/popxo-bridal-hair-1.jpg", w: 900, h: 900, slides: [
