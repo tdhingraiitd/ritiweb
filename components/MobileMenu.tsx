@@ -6,18 +6,28 @@ export default function MobileMenu() {
       <div className="mm-inner">
         <a className="mm-home" href="/">Home</a>
         {NAV.map((item) =>
-          item.children ? (
-            <div className="mm-group" key={item.label}>
-              <span className="mm-head">{item.label}</span>
-              {item.children.map((c) => (
-                <a key={c.href} href={c.href}>{c.label}</a>
-              ))}
-            </div>
+          item.groups ? (
+            <details className="mm-group" key={item.label}>
+              <summary className="mm-head">{item.label}</summary>
+              <div className="mm-links">
+                {item.groups.map((g, gi) => (
+                  <div key={g.heading ?? gi} className="mm-sub">
+                    {g.heading && <span className="mm-sub-head">{g.heading}</span>}
+                    {g.links.map((c) => (
+                      <a key={c.label} href={c.href}>{c.label}</a>
+                    ))}
+                  </div>
+                ))}
+                {item.footer && (
+                  <a className="mm-foot" href={item.footer.href}>{item.footer.label} →</a>
+                )}
+              </div>
+            </details>
           ) : (
             <a key={item.label} className="mm-solo" href={item.href}>{item.label}</a>
           ),
         )}
-        <a className="btn btn--solid mm-cta" href="/contact">Work With Me</a>
+        <a className="btn btn--accent mm-cta" href="/contact">Work With Me</a>
       </div>
     </div>
   );

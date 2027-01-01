@@ -178,6 +178,10 @@
           });
         });
       });
+      // ?topic=ux (or #topic=ux) pre-selects a filter, e.g. from the menu
+      const want = new URLSearchParams(location.search).get('topic');
+      const match = want && group.querySelector('.filter[data-f="' + CSS.escape(want) + '"]');
+      if (match) match.click();
     });
   }
 

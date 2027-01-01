@@ -153,7 +153,7 @@ export default function TeachingPage() {
             <div className="svc-row">
               <div className="idx">01</div>
               <div>
-                <h3>Guest Lecturer</h3>
+                <h3 id="guest-lecturer">Guest Lecturer</h3>
                 <p className="muted">Keynote sessions and lectures at design schools and universities.</p>
               </div>
               <a className="go" href="/contact">
@@ -172,7 +172,7 @@ export default function TeachingPage() {
             <div className="svc-row">
               <div className="idx">02</div>
               <div>
-                <h3>Design Mentor</h3>
+                <h3 id="design-mentor">Design Mentor</h3>
                 <p className="muted">One-on-one and cohort mentorship for emerging designers.</p>
               </div>
               <a className="go" href="/contact">
@@ -191,7 +191,7 @@ export default function TeachingPage() {
             <div className="svc-row">
               <div className="idx">03</div>
               <div>
-                <h3>Portfolio Reviews</h3>
+                <h3 id="portfolio-reviews">Portfolio Reviews</h3>
                 <p className="muted">Actionable critique to sharpen students' and juniors' portfolios.</p>
               </div>
               <a className="go" href="/contact">
@@ -210,7 +210,7 @@ export default function TeachingPage() {
             <div className="svc-row">
               <div className="idx">04</div>
               <div>
-                <h3>UX Workshops</h3>
+                <h3 id="ux-workshops">UX Workshops</h3>
                 <p className="muted">Hands-on, practical workshops on research, IA, and usability.</p>
               </div>
               <a className="go" href="/contact">
@@ -229,7 +229,7 @@ export default function TeachingPage() {
             <div className="svc-row">
               <div className="idx">05</div>
               <div>
-                <h3>Corporate Design Training</h3>
+                <h3 id="corporate-design-training">Corporate Design Training</h3>
                 <p className="muted">Upskilling product and marketing teams in design fundamentals.</p>
               </div>
               <a className="go" href="/contact">

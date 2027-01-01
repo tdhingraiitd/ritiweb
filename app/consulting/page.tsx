@@ -59,7 +59,7 @@ export default function ConsultingPage() {
             <div className="svc-row">
               <div className="idx">01</div>
               <div>
-                <h3>Product Strategy</h3>
+                <h3 id="product-strategy">Product Strategy</h3>
                 <p className="muted">
                   Helping startups define their product — vision, priorities, roadmaps, and the bets worth
                   making.
@@ -81,7 +81,7 @@ export default function ConsultingPage() {
             <div className="svc-row">
               <div className="idx">02</div>
               <div>
-                <h3>UX Audit</h3>
+                <h3 id="ux-audit">UX Audit</h3>
                 <p className="muted">
                   Finding usability issues with heuristic and research-based audits, delivered as a
                   prioritised action plan.
@@ -103,7 +103,7 @@ export default function ConsultingPage() {
             <div className="svc-row">
               <div className="idx">03</div>
               <div>
-                <h3>UI Modernization</h3>
+                <h3 id="ui-modernization">UI Modernization</h3>
                 <p className="muted">
                   Redesigning existing applications into clean, modern, accessible experiences without losing
                   what works.
@@ -125,7 +125,7 @@ export default function ConsultingPage() {
             <div className="svc-row">
               <div className="idx">04</div>
               <div>
-                <h3>Design Systems</h3>
+                <h3 id="design-systems">Design Systems</h3>
                 <p className="muted">
                   Scalable, token-driven enterprise design systems with governance, documentation, and
                   adoption support.
@@ -147,7 +147,7 @@ export default function ConsultingPage() {
             <div className="svc-row">
               <div className="idx">05</div>
               <div>
-                <h3>Product Workshops</h3>
+                <h3 id="product-workshops">Product Workshops</h3>
                 <p className="muted">
                   Facilitated discovery sessions that align teams and turn fuzzy ideas into concrete plans.
                 </p>
@@ -241,17 +241,17 @@ export default function ConsultingPage() {
             {" "}
             <article className="xcard reveal">
               <span className="glow"></span>
-              <h3 style={{ fontSize: "1.4rem" }}>Startups</h3>
+              <h3 id="startups" style={{ fontSize: "1.4rem" }}>Startups</h3>
               <p className="muted">From idea to MVP to product-market fit — design as a growth lever.</p>
             </article>{" "}
             <article className="xcard reveal d1">
               <span className="glow"></span>
-              <h3 style={{ fontSize: "1.4rem" }}>Enterprises</h3>
+              <h3 id="enterprises" style={{ fontSize: "1.4rem" }}>Enterprises</h3>
               <p className="muted">Modernising legacy products and scaling design across teams.</p>
             </article>{" "}
             <article className="xcard reveal d2">
               <span className="glow"></span>
-              <h3 style={{ fontSize: "1.4rem" }}>Institutions</h3>
+              <h3 id="institutions" style={{ fontSize: "1.4rem" }}>Institutions</h3>
               <p className="muted">Accessible, trustworthy digital services for the public good.</p>
             </article>{" "}
           </div>{" "}
