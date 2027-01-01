@@ -11,8 +11,8 @@ export type VisualCategoryId = "motion" | "ai-video" | "social" | "branding" | "
 export const VISUAL_CATEGORIES: { id: VisualCategoryId; name: string; blurb: string }[] = [
   { id: "branding", name: "Branding & Packaging", blurb: "Logos, brand guidelines and packaging — the identity and everything it has to work on." },
   { id: "motion", name: "GIF & Video", blurb: "Reels, stories and animated posts made to stop the scroll." },
+  { id: "ai-video", name: "AI Videos", blurb: "Short films made with generative AI tools." },
   { id: "social", name: "Social Media", blurb: "Feed posts and carousels for consumer brands." },
-  { id: "ai-video", name: "AI Videos", blurb: "Video made with generative AI tools, directed and edited by hand." },
   { id: "illustration", name: "Illustrations", blurb: "Drawn work for campaigns, products and editorial." },
   { id: "presentation", name: "Presentations", blurb: "Pitch and keynote decks with a clear story." },
 ];
@@ -37,6 +37,8 @@ export type VisualWork = {
   slides?: string[];
   /** Imagery made with generative AI */
   ai?: boolean;
+  /** Embedded player URL (e.g. a Google Drive preview) used when the file isn't hosted here */
+  embed?: string;
   /** Opens a page instead of the lightbox */
   href?: string;
   /** Slug of the brand case study this piece belongs to */
@@ -81,6 +83,7 @@ export const VISUAL_WORK: VisualWork[] = [
   { id: "food-angel-mascot", cat: "branding", title: "Food Angel mascot", client: "Food Angel", format: "Mascot · icon", kind: "image", src: "/assets/visual/branding/food-angel-mascot.jpg", w: 900, h: 640 },
 
   // GIF & Video
+  { id: "natureshell-mukteshwar", cat: "motion", title: "Route map: New Delhi to Mukteshwar", client: "NatureShell", format: "Map animation · 16:9", kind: "image", src: "/assets/visual/motion/natureshell-mukteshwar.jpg", embed: "https://drive.google.com/file/d/1WgcluBwYl2fE64Aur2R3jY1Fl5fn69qP/preview", w: 1280, h: 620 },
   { id: "popxo-beauty-symbols", cat: "motion", title: "What do the symbols on beauty products mean?", client: "POPxo Beauty", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/popxo-beauty.mp4", poster: "/assets/visual/motion/popxo-beauty.jpg", w: 720, h: 1280, sound: true },
   { id: "huft-summer", cat: "motion", title: "Colours and joy of summer", client: "Heads Up For Tails", format: "Animated story · 9:16", kind: "video", src: "/assets/visual/motion/huft-summer.mp4", poster: "/assets/visual/motion/huft-summer.jpg", w: 720, h: 1280 },
   { id: "kiara-bridal-look", cat: "motion", title: "Elements of a bridal look", client: "POPxo Beauty", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/kiara-look.mp4", poster: "/assets/visual/motion/kiara-look.jpg", w: 720, h: 1280, sound: true },
@@ -88,6 +91,9 @@ export const VISUAL_WORK: VisualWork[] = [
   { id: "giveaway", cat: "motion", title: "Giveaway alert", format: "Instagram Reel · 9:16", kind: "video", src: "/assets/visual/motion/giveaway.mp4", poster: "/assets/visual/motion/giveaway.jpg", w: 720, h: 1280, sound: true },
   { id: "hindi-diwas", cat: "motion", title: "Hindi Diwas", client: "Chachi", format: "Animated post · 1:1", kind: "video", src: "/assets/visual/motion/hindi-diwas.mp4", poster: "/assets/visual/motion/hindi-diwas.jpg", w: 640, h: 640, sound: true },
   { id: "skill-india-tv", cat: "motion", title: "Logo reveal", client: "Skill India TV", format: "Logo animation · 16:9", kind: "video", src: "/assets/visual/motion/skill-india.mp4", poster: "/assets/visual/motion/skill-india.jpg", w: 1280, h: 720, sound: true },
+
+  // AI Videos
+  { id: "ai-medieval-battle", cat: "ai-video", title: "Medieval battle — cinematic trailer", format: "AI short film · 16:9", kind: "video", src: "/assets/visual/ai-video/medieval-battle.mp4", poster: "/assets/visual/ai-video/medieval-battle.jpg", w: 960, h: 540, sound: true, ai: true },
 
   // Social Media
   { id: "popxo-bridal-hair", cat: "social", title: "5 bridal hair trends of 2022", client: "POPxo Wedding", format: "Carousel · 5 slides · 1:1", kind: "image", src: "/assets/visual/social/popxo-bridal-hair-1.jpg", w: 900, h: 900, slides: [

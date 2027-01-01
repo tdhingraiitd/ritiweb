@@ -134,7 +134,7 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
                   {w.ai && <span>AI</span>}
                 </span>
               )}
-              {w.kind === "video" && (
+              {(w.kind === "video" || w.embed) && (
                 <span className="vw-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
                 </span>
@@ -157,7 +157,9 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
       {item && (
         <div className="vw-lightbox" role="dialog" aria-modal="true" aria-label={label(item)} onClick={() => setOpen(null)}>
           <div className="vw-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            {item.kind === "video" ? (
+            {item.embed ? (
+              <iframe key={item.id} className="vw-embed" src={item.embed} title={label(item)} allow="autoplay; fullscreen" allowFullScreen />
+            ) : item.kind === "video" ? (
               <video key={item.id} src={item.src} poster={item.poster} controls autoPlay playsInline loop />
             ) : (
               <div className="vw-lb-slide">
