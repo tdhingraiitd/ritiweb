@@ -43,12 +43,12 @@ export const NAV: NavItem[] = [
       {
         heading: "By industry",
         links: [
-          { label: "SaaS & B2B", href: "/industries#saas" },
-          { label: "E-commerce", href: "/industries#commerce" },
-          { label: "Healthcare", href: "/industries#healthcare" },
-          { label: "Travel", href: "/industries#travel" },
-          { label: "Fintech & Billing", href: "/industries#fintech" },
-          { label: "Marketplaces", href: "/industries#marketplace" },
+          { label: "SaaS & B2B", href: "/industries/saas" },
+          { label: "E-commerce", href: "/industries/commerce" },
+          { label: "Healthcare", href: "/industries/healthcare" },
+          { label: "Travel", href: "/industries/travel" },
+          { label: "Fintech & Billing", href: "/industries/fintech" },
+          { label: "Marketplaces", href: "/industries/marketplace" },
         ],
       },
       {
@@ -162,12 +162,12 @@ export const FOOTER: { heading: string; links: NavLink[] }[] = [
   {
     heading: "Industries",
     links: [
-      { label: "SaaS & B2B", href: "/industries#saas" },
-      { label: "E-commerce", href: "/industries#commerce" },
-      { label: "Healthcare", href: "/industries#healthcare" },
-      { label: "Travel", href: "/industries#travel" },
-      { label: "Fintech & Billing", href: "/industries#fintech" },
-      { label: "Marketplaces", href: "/industries#marketplace" },
+      { label: "SaaS & B2B", href: "/industries/saas" },
+      { label: "E-commerce", href: "/industries/commerce" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "Travel", href: "/industries/travel" },
+      { label: "Fintech & Billing", href: "/industries/fintech" },
+      { label: "Marketplaces", href: "/industries/marketplace" },
       { label: "Startups", href: "/consulting#startups" },
       { label: "Institutions", href: "/consulting#institutions" },
       { label: "All industries", href: "/industries" },

@@ -29,7 +29,7 @@ export default function ResultsPage() {
           </p>
           <div className="chip-row reveal d3">
             {INDUSTRIES.map((i) => (
-              <a key={i.id} className="filter" href={`/industries#${i.id}`}>
+              <a key={i.id} className="filter" href={`/industries/${i.id}`}>
                 {i.name}
               </a>
             ))}

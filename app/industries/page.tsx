@@ -29,7 +29,7 @@ export default function IndustriesPage() {
           </p>
           <nav className="chip-row reveal d3" aria-label="Jump to industry">
             {INDUSTRIES.map((i) => (
-              <a key={i.id} className="filter" href={`#${i.id}`}>
+              <a key={i.id} className="filter" href={`/industries/${i.id}`}>
                 {i.name}
               </a>
             ))}
@@ -43,8 +43,13 @@ export default function IndustriesPage() {
             return (
               <div className="industry" id={i.id} key={i.id}>
                 <div className="industry-head">
-                  <h2 className="h-md">{i.name}</h2>
+                  <h2 className="h-md">
+                    <a href={`/industries/${i.id}`}>{i.name}</a>
+                  </h2>
                   <p className="muted">{i.blurb}</p>
+                  <a className="case-card-link" href={`/industries/${i.id}`} style={{ display: "inline-block", marginTop: "1rem" }}>
+                    Explore {i.name} →
+                  </a>
                 </div>
                 <div className="industry-work">
                   {work.map((c) => (
