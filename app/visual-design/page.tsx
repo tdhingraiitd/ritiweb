@@ -52,7 +52,9 @@ export default function VisualDesignPage() {
             <a className="btn btn--solid" href="/contact">
               Work with me <span className="arr">→</span>
             </a>
-            <a className="btn btn--ghost" href="/results">See product case studies</a>
+            <a className="btn btn--ghost" href="https://www.instagram.com/ritika.dhingra1/" target="_blank" rel="noopener">
+              Follow on Instagram <span className="arr">↗</span>
+            </a>
           </div>
         </div>
       </section>

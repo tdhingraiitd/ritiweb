@@ -24,7 +24,7 @@ const personSchema = {
   name: "Ritika Dhingra",
   jobTitle: ["Product Designer", "Design Educator", "UX Consultant", "Contemporary Artist"],
   description: "Multidisciplinary designer, educator, consultant and artist.",
-  sameAs: ["https://linkedin.com", "https://behance.net", "https://dribbble.com", "https://instagram.com"],
+  sameAs: ["https://www.linkedin.com/in/ritika-dhingra-2052ba284/", "https://www.instagram.com/ritika.dhingra1/"],
 };
 
 export default function HomePage() {

@@ -480,8 +480,8 @@ export default function ArtworkPage() {
                 Latest on Instagram
               </h2>
             </div>{" "}
-            <a className="link-arrow reveal d2" href="https://instagram.com" target="_blank" rel="noopener">
-              {"@ritika.studio "}
+            <a className="link-arrow reveal d2" href="https://www.instagram.com/ritika.dhingra1/" target="_blank" rel="noopener">
+              {"@ritika.dhingra1 "}
               <svg
                 width="16"
                 height="16"
@@ -498,7 +498,7 @@ export default function ArtworkPage() {
             {" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
@@ -515,7 +515,7 @@ export default function ArtworkPage() {
             </a>{" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
@@ -532,7 +532,7 @@ export default function ArtworkPage() {
             </a>{" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
@@ -549,7 +549,7 @@ export default function ArtworkPage() {
             </a>{" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
@@ -566,7 +566,7 @@ export default function ArtworkPage() {
             </a>{" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
@@ -583,7 +583,7 @@ export default function ArtworkPage() {
             </a>{" "}
             <a
               className="reveal-img"
-              href="https://instagram.com"
+              href="https://www.instagram.com/ritika.dhingra1/"
               target="_blank"
               rel="noopener"
               style={{ aspectRatio: "1", borderRadius: "14px", overflow: "hidden" }}
