@@ -485,7 +485,7 @@ body.menu-open .nav--over-hero .burger span::after { background: var(--text); }
 .vw-item figcaption span { font-size: .82rem; color: var(--text-soft); }
 .vw-lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(14, 13, 12, .92); display: grid; place-items: center; padding: 64px 72px; }
 .vw-lightbox-inner { display: grid; justify-items: center; gap: 1rem; max-width: 100%; max-height: 100%; }
-.vw-lightbox-inner video, .vw-lightbox-inner img { max-width: min(100%, 1100px); max-height: calc(100svh - 170px); width: auto; height: auto; border-radius: 12px; background: #000; }
+.vw-lightbox-inner video, .vw-lightbox-inner img { max-width: min(100%, 1100px); max-height: calc(100svh - 240px); width: auto; height: auto; border-radius: 12px; background: #000; }
 .vw-lightbox-cap { text-align: center; color: #f3efe7; display: grid; gap: .2rem; }
 .vw-lightbox-cap span { font-size: .85rem; opacity: .7; }
 .vw-lb-btn { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; }
@@ -557,3 +557,11 @@ body.menu-open .nav--over-hero .burger span::after { background: var(--text); }
 }
 .vw-embed { width: min(1100px, calc(100vw - 160px)); aspect-ratio: 16 / 9; max-height: calc(100svh - 170px); border: 0; border-radius: 12px; background: #000; }
 @media (max-width: 720px) { .vw-embed { width: calc(100vw - 24px); } }
+.vw-note { max-width: 62ch; margin: .5rem auto 0; font-size: .86rem; line-height: 1.55; opacity: .82; }
+.vw-lb-link { display: inline-flex; gap: .35rem; justify-content: center; margin-top: .55rem; font-size: .85rem; color: #f0c2a0; }
+.vw-lb-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vw-lb-slide video { max-width: min(100%, 1100px); max-height: calc(100svh - 190px); border-radius: 12px; background: #000; display: block; }
+.vw-lb-slide.is-scroll { width: min(1000px, calc(100vw - 160px)); }
+.vw-scroll { max-height: calc(100svh - 200px); overflow-y: auto; border-radius: 12px; background: #fff; overscroll-behavior: contain; }
+.vw-scroll img { width: 100%; height: auto; max-height: none !important; max-width: 100% !important; border-radius: 0 !important; display: block; }
+@media (max-width: 720px) { .vw-lb-slide.is-scroll { width: calc(100vw - 24px); } }

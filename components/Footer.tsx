@@ -20,6 +20,11 @@ export default function Footer() {
                   <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8h4V24h-4V8zM8 8h3.8v2.2h.05C12.4 8.9 14 8 16 8c4 0 5 2.6 5 6V24h-4v-7c0-1.7 0-4-2.4-4s-2.8 1.9-2.8 3.8V24H8V8z" />
                 </svg>
               </a>{" "}
+              <a href="https://www.behance.net/dhingrarit64fb" aria-label="Behance" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.2 7.5c1.6 0 3 .9 3 2.8 0 1-.5 1.7-1.3 2.1 1.1.3 1.7 1.2 1.7 2.4 0 2.1-1.7 3-3.6 3H2V7.5h6.2zM4.6 11.2h2.9c1.6 0 1.6-2.1 0-2.1H4.6v2.1zm0 5.2h3c1.8 0 1.8-2.4 0-2.4h-3v2.4zM22 13.6c0 .2 0 .4-.02.6h-5.6c.1 1.6 1.9 1.7 2.5 1 .2-.2.4-.3.6-.3h1.9c-.5 1.9-2.2 2.8-4.1 2.8-2.6 0-4.3-1.8-4.3-4.4 0-2.5 1.8-4.4 4.3-4.4 2.7 0 4.3 2.3 4.2 4.7zm-5.6-1.1h3.4c-.1-1.5-2-1.6-2.8-.9-.3.2-.5.5-.6.9zM15 8h4.7v1.2H15V8z" />
+                </svg>
+              </a>{" "}
               <a href="https://www.instagram.com/ritika.dhingra1/" aria-label="Instagram" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
                   <rect x="3" y="3" width="18" height="18" rx="5" />

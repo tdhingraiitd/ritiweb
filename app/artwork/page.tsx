@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import FallbackImg from "@/components/FallbackImg";
+import VisualGallery from "@/components/VisualGallery";
+import { ART_CATEGORIES, ART_WORK } from "@/lib/art-work";
 
 export const metadata: Metadata = {
   title: "Artwork — Ritika Dhingra",
   description:
-    "Contemporary paintings and mixed media by Ritika Dhingra — abstract, landscape, acrylic, ink, and canvas works. Exhibited across galleries and held in private collections.",
+    "Prints, drawings and paintings by Ritika Dhingra — collographs, lithographs, etchings, woodcut and linocut, plus contemporary paintings and mixed media.",
 };
 
 export default function ArtworkPage() {
@@ -34,6 +36,21 @@ export default function ArtworkPage() {
             galleries and held in private collections worldwide.
           </p>{" "}
         </div>{" "}
+      </section>{" "}
+      <section id="printmaking" style={{ paddingTop: "0" }}>
+        <div className="wrap">
+          <div style={{ maxWidth: "46rem", marginBottom: "1.6rem" }}>
+            <span className="eyebrow reveal">Printmaking &amp; drawing</span>
+            <h2 className="h-lg reveal d1" style={{ marginTop: "1rem" }}>
+              Prints made by hand
+            </h2>
+            <p className="muted reveal d2" style={{ marginTop: ".8rem" }}>
+              Collographs, lithographs, etchings, a woodcut and a linocut — each with the thought behind it. Tap a
+              print to read about it.
+            </p>
+          </div>
+          <VisualGallery cats={ART_CATEGORIES} work={ART_WORK} />
+        </div>
       </section>{" "}
       {/* GALLERY */}{" "}
       <section style={{ paddingTop: "0" }}>

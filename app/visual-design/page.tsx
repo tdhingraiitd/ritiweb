@@ -55,6 +55,9 @@ export default function VisualDesignPage() {
             <a className="btn btn--ghost" href="https://www.instagram.com/ritika.dhingra1/" target="_blank" rel="noopener">
               Follow on Instagram <span className="arr">↗</span>
             </a>
+            <a className="btn btn--ghost" href="https://www.behance.net/dhingrarit64fb" target="_blank" rel="noopener">
+              Behance <span className="arr">↗</span>
+            </a>
           </div>
         </div>
       </section>

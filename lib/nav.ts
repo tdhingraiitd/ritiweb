@@ -97,6 +97,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: "Visual & motion design", href: "/visual-design" },
           { label: "Artwork portfolio", href: "/artwork" },
+          { label: "Printmaking", href: "/artwork#printmaking" },
           { label: "Exhibitions", href: "/artwork#exhibitions" },
           { label: "Notes from the studio", href: "/insights?topic=art" },
         ],

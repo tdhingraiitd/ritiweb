@@ -121,16 +121,17 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
                 <span className="vw-badges" aria-hidden="true"><span>Case study</span></span>
               </a>
             ) : (
-            <button className={`vw-media${w.slides ? " is-stack" : ""}`} onClick={() => show(i)} aria-label={`Open ${label(w)}`}>
+            <button className={`vw-media${w.slides && w.slides.length > 1 ? " is-stack" : ""}`} onClick={() => show(i)} aria-label={`Open ${label(w)}`}>
               {w.kind === "video" ? (
                 <Preview w={w} />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.src} width={w.w} height={w.h} alt={label(w)} loading="lazy" />
               )}
-              {(w.slides || w.ai) && (
+              {((w.slides && w.slides.length > 1) || w.ai || w.scroll) && (
                 <span className="vw-badges" aria-hidden="true">
-                  {w.slides && <span>1/{w.slides.length}</span>}
+                  {w.slides && w.slides.length > 1 && <span>1/{w.slides.length}</span>}
+                  {w.scroll && <span>Full page</span>}
                   {w.ai && <span>AI</span>}
                 </span>
               )}
@@ -162,9 +163,18 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
             ) : item.kind === "video" ? (
               <video key={item.id} src={item.src} poster={item.poster} controls autoPlay playsInline loop />
             ) : (
-              <div className="vw-lb-slide">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img key={item.id + slide} src={slides[slide] ?? item.src} alt={slides.length ? `${label(item)} — slide ${slide + 1} of ${slides.length}` : label(item)} />
+              <div className={`vw-lb-slide${item.scroll ? " is-scroll" : ""}`}>
+                {(slides[slide] ?? item.src).endsWith(".mp4") ? (
+                  <video key={item.id + slide} src={slides[slide]} autoPlay muted loop playsInline />
+                ) : item.scroll ? (
+                  <div className="vw-scroll" key={item.id + slide}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={slides[slide] ?? item.src} alt={label(item)} />
+                  </div>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={item.id + slide} src={slides[slide] ?? item.src} alt={slides.length ? `${label(item)} — slide ${slide + 1} of ${slides.length}` : label(item)} />
+                )}
                 {slides.length > 1 && (
                   <>
                     <button className="vw-slide-btn is-prev" onClick={() => slideStep(-1)} aria-label="Previous slide">‹</button>
@@ -181,6 +191,12 @@ export default function VisualGallery({ cats, work }: { cats: Cat[]; work: Visua
             <div className="vw-lightbox-cap">
               <strong>{item.title}</strong>
               <span>{[item.client, item.format].filter(Boolean).join(" · ")}</span>
+              {item.note && <p className="vw-note">{item.note}</p>}
+              {item.link && (
+                <a className="vw-lb-link" href={item.link} target="_blank" rel="noopener">
+                  {item.link.includes("behance.net") ? "View on Behance" : "View original"} <span className="arr">↗</span>
+                </a>
+              )}
             </div>
           </div>
           <button className="vw-lb-btn vw-lb-close" onClick={() => setOpen(null)} aria-label="Close">×</button>
